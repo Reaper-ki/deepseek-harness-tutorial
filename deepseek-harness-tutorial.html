@@ -1,0 +1,2610 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DeepSeek Harness 了解·使用·开发·创造全教程</title>
+<meta property="og:title" content="DeepSeek Harness 了解·使用·开发·创造全教程">
+<meta property="og:description" content="零代码 · 全民可学 · 从认知到创造 —— 42 节系统课程，53 道练习，4 个认知阶段">
+<meta property="og:image" content="cover.jpg">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+/* ============================================================
+   设计系统：苹果式黑白极简 · 无侧边栏 · 阅读优先
+   ============================================================ */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg: #ffffff;
+  --bg-subtle: #f5f5f7;
+  --text: #1d1d1f;
+  --text-secondary: #515154;
+  --text-muted: #86868b;
+  --border: #d2d2d7;
+  --border-light: #e8e8ed;
+  --white: #ffffff;
+  --red: #d70015;
+  --green: #1d6f42;
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 22px;
+  --font: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'SF Pro Display', 'Helvetica Neue', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+  --font-mono: 'SF Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --shadow-card: 0 1px 3px rgba(0,0,0,0.05), 0 4px 16px rgba(0,0,0,0.05);
+  --transition: 0.2s ease;
+  --topbar-h: 56px;
+  --content-w: 840px;
+}
+html { scroll-behavior: smooth; font-size: 17px; -webkit-font-smoothing: antialiased; }
+body {
+  font-family: var(--font);
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.85;
+  overflow-x: hidden;
+}
+::selection { background: var(--text); color: var(--white); }
+
+/* ============ 顶部导航（阅读优先，无侧边栏） ============ */
+.topbar {
+  position: fixed; top: 0; left: 0; right: 0; height: var(--topbar-h);
+  background: rgba(255,255,255,0.92);
+  backdrop-filter: saturate(180%) blur(16px);
+  border-bottom: 1px solid var(--border-light);
+  z-index: 200;
+}
+.topbar-inner {
+  max-width: var(--content-w); margin: 0 auto; height: 100%;
+  padding: 0 24px; display: flex; align-items: center; justify-content: space-between;
+}
+.brand { font-size: 0.92rem; font-weight: 700; letter-spacing: -0.01em; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.toc-btn {
+  font-size: 0.84rem; font-weight: 500; padding: 7px 18px;
+  border: 1px solid var(--border); background: var(--white); color: var(--text);
+  border-radius: 999px; cursor: pointer; transition: all var(--transition);
+  font-family: var(--font); flex-shrink: 0; margin-left: 16px;
+}
+.toc-btn:hover { border-color: var(--text); background: var(--text); color: var(--white); }
+.top-progress { position: absolute; bottom: -1px; left: 0; height: 2px; background: var(--text); width: 0%; transition: width 0.3s ease; }
+
+/* ============ 阅读设置 ============ */
+.top-actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+.read-wrap { position: relative; }
+.read-btn {
+  font-size: 0.84rem; font-weight: 500; padding: 7px 14px;
+  border: 1px solid var(--border); background: var(--white); color: var(--text);
+  border-radius: 999px; cursor: pointer; transition: all var(--transition);
+  font-family: var(--font);
+}
+.read-btn:hover { border-color: var(--text); }
+.read-panel {
+  position: absolute; top: calc(100% + 10px); right: 0; width: 264px;
+  background: var(--white); border: 1px solid var(--border);
+  border-radius: var(--radius-md); box-shadow: 0 8px 32px rgba(0,0,0,0.12);
+  padding: 18px 20px; display: none; z-index: 260;
+}
+.read-panel.open { display: block; animation: fadeIn 0.2s ease; }
+.read-row { display: flex; align-items: center; justify-content: space-between; padding: 8px 0; }
+.read-row + .read-row { border-top: 1px solid var(--border-light); margin-top: 4px; padding-top: 12px; }
+.read-label { font-size: 0.82rem; font-weight: 600; color: var(--text); }
+.read-control { display: flex; align-items: center; gap: 8px; }
+.read-btn-sm {
+  width: 30px; height: 30px; border-radius: 50%;
+  border: 1px solid var(--border); background: var(--white); color: var(--text);
+  cursor: pointer; font-size: 0.95rem; font-weight: 600; line-height: 1;
+  display: flex; align-items: center; justify-content: center; transition: all var(--transition);
+  font-family: var(--font);
+}
+.read-btn-sm:hover:not(:disabled) { border-color: var(--text); background: var(--text); color: var(--white); }
+.read-btn-sm:disabled { opacity: 0.35; cursor: not-allowed; }
+.read-val { font-size: 0.82rem; color: var(--text-secondary); min-width: 52px; text-align: center; font-variant-numeric: tabular-nums; }
+.width-opts { display: flex; gap: 4px; }
+.width-opt {
+  padding: 5px 12px; font-size: 0.76rem; font-weight: 500;
+  border: 1px solid var(--border); background: var(--white); color: var(--text-secondary);
+  border-radius: 999px; cursor: pointer; transition: all var(--transition); font-family: var(--font);
+}
+.width-opt:hover { border-color: var(--text); color: var(--text); }
+.width-opt.active { background: var(--text); color: var(--white); border-color: var(--text); }
+.read-note { font-size: 0.7rem; color: var(--text-muted); margin-top: 10px; }
+
+/* ============ 练习系统：掌握度与错题本 ============ */
+.mastery-line {
+  display: flex; align-items: baseline; gap: 8px;
+  margin: 28px 0 10px; padding: 14px 18px;
+  background: var(--white); border: 1px solid var(--border);
+  border-radius: var(--radius-sm); font-size: 0.9rem; color: var(--text-secondary);
+}
+.mastery-line .ml-label { font-weight: 600; color: var(--text); }
+.mastery-line .ml-bar { flex: 1; height: 4px; background: var(--border-light); border-radius: 2px; overflow: hidden; margin: 0 6px; }
+.mastery-line .ml-fill { height: 100%; background: var(--text); border-radius: 2px; transition: width 0.4s ease; }
+.wrongbook-bar {
+  display: none; align-items: center; justify-content: space-between; gap: 12px;
+  margin: 24px 0 8px; padding: 14px 20px;
+  background: var(--bg-subtle); border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+}
+.wrongbook-bar.show { display: flex; }
+.wrongbook-bar .wb-text { font-size: 0.9rem; color: var(--text-secondary); }
+.wrongbook-bar .wb-text strong { color: var(--red); }
+.quiz-fb .retry-note { margin-top: 8px; font-size: 0.85rem; color: var(--text-muted); }
+
+/* ============ 目录抽屉 ============ */
+.toc-overlay {
+  position: fixed; inset: 0; background: rgba(0,0,0,0.35);
+  z-index: 300; opacity: 0; pointer-events: none; transition: opacity 0.25s ease;
+}
+.toc-overlay.open { opacity: 1; pointer-events: auto; }
+.toc-panel {
+  position: absolute; top: 0; right: 0; bottom: 0; width: 320px;
+  background: var(--white); border-left: 1px solid var(--border-light);
+  transform: translateX(100%); transition: transform 0.3s cubic-bezier(0.4,0,0.2,1);
+  display: flex; flex-direction: column;
+  box-shadow: -8px 0 32px rgba(0,0,0,0.08);
+}
+.toc-overlay.open .toc-panel { transform: translateX(0); }
+.toc-header {
+  padding: 20px 24px 14px; border-bottom: 1px solid var(--border-light);
+  display: flex; align-items: center; justify-content: space-between;
+}
+.toc-header-title { font-size: 1rem; font-weight: 700; }
+.toc-close {
+  font-size: 0.8rem; padding: 5px 14px; border: 1px solid var(--border);
+  background: var(--white); border-radius: 999px; cursor: pointer; color: var(--text-secondary);
+  font-family: var(--font);
+}
+.toc-close:hover { border-color: var(--text); color: var(--text); }
+.toc-list { flex: 1; overflow-y: auto; padding: 12px 0; }
+.toc-part {
+  font-size: 0.7rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase;
+  color: var(--text-muted); padding: 18px 24px 6px;
+}
+.toc-item {
+  display: block; width: 100%; text-align: left; padding: 8px 24px;
+  font-size: 0.88rem; color: var(--text-secondary); background: none; border: none;
+  cursor: pointer; font-family: var(--font); transition: all var(--transition);
+  border-left: 2px solid transparent;
+}
+.toc-item:hover { color: var(--text); background: var(--bg-subtle); }
+.toc-item.active { color: var(--text); font-weight: 600; border-left-color: var(--text); background: var(--bg-subtle); }
+
+/* ============ 主内容 ============ */
+.main { max-width: var(--content-w); margin: 0 auto; padding: calc(var(--topbar-h) + 40px) 24px 80px; }
+
+/* Hero */
+.hero { padding: 72px 0 48px; }
+.hero-cover {
+  position: relative; border-radius: var(--radius-lg); overflow: hidden;
+  margin-bottom: 36px; box-shadow: 0 4px 24px rgba(0,0,0,0.08), 0 1px 3px rgba(0,0,0,0.04);
+}
+.hero-cover img {
+  display: block; width: 100%; height: auto; object-fit: cover;
+}
+.harness-badge {
+  position: absolute; bottom: 16px; right: 16px;
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 8px 18px; border-radius: 999px;
+  background: rgba(255,255,255,0.92); backdrop-filter: blur(12px);
+  font-size: 0.82rem; font-weight: 600; color: var(--text);
+  box-shadow: 0 2px 12px rgba(0,0,0,0.10);
+  letter-spacing: 0.02em;
+}
+.harness-badge svg { width: 18px; height: 18px; flex-shrink: 0; color: #1d6f42; }
+.hero-badge {
+  display: inline-block; font-size: 0.76rem; font-weight: 600; letter-spacing: 0.08em;
+  padding: 6px 16px; border: 1px solid var(--border); border-radius: 999px;
+  color: var(--text-secondary); margin-bottom: 28px;
+}
+.hero-title { font-size: 3.2rem; font-weight: 700; letter-spacing: -0.03em; line-height: 1.1; margin-bottom: 24px; }
+.hero-sub { font-size: 1.18rem; color: var(--text-secondary); max-width: 560px; line-height: 1.7; }
+.hero-stats { display: flex; gap: 44px; margin-top: 44px; padding-top: 28px; border-top: 1px solid var(--border-light); flex-wrap: wrap; }
+.hero-stat .num { font-size: 1.8rem; font-weight: 700; letter-spacing: -0.02em; }
+.hero-stat .label { font-size: 0.78rem; color: var(--text-muted); margin-top: 2px; }
+
+/* 板块 */
+.part-divider { margin: 88px 0 56px; padding: 44px 0 36px; border-top: 1px solid var(--text); }
+.part-label { font-size: 0.76rem; font-weight: 600; letter-spacing: 0.14em; color: var(--text-muted); text-transform: uppercase; margin-bottom: 14px; }
+.part-title { font-size: 2.3rem; font-weight: 700; letter-spacing: -0.02em; line-height: 1.15; }
+.part-desc { font-size: 1.02rem; color: var(--text-secondary); margin-top: 12px; max-width: 520px; }
+
+/* 章节（每个小节 = .section） */
+.section { padding: 40px 0; border-bottom: 1px solid var(--border-light); scroll-margin-top: calc(var(--topbar-h) + 20px); }
+.section:last-child { border-bottom: none; }
+.sec-kicker {
+  font-size: 0.74rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase;
+  color: var(--text-muted); margin-bottom: 10px;
+}
+.sec-title { font-size: 1.55rem; font-weight: 700; letter-spacing: -0.015em; line-height: 1.3; margin-bottom: 16px; }
+.sec-lead { font-size: 1.05rem; color: var(--text-secondary); margin-bottom: 24px; max-width: 620px; }
+
+/* 正文 */
+.prose p { margin-bottom: 18px; font-size: 1.01rem; color: var(--text-secondary); }
+.prose p strong { color: var(--text); font-weight: 600; }
+.prose ul, .prose ol { padding-left: 1.4em; margin: 0 0 20px; }
+.prose li { margin-bottom: 8px; color: var(--text-secondary); }
+.prose code {
+  font-family: var(--font-mono); font-size: 0.87em;
+  background: var(--bg-subtle); color: var(--text);
+  padding: 2px 7px; border-radius: 5px; border: 1px solid var(--border-light);
+}
+.prose blockquote {
+  border-left: 2px solid var(--text); padding: 2px 0 2px 22px;
+  margin: 24px 0; color: var(--text-secondary);
+}
+.prose h4 { font-size: 1.1rem; font-weight: 700; margin: 28px 0 12px; }
+
+/* 要点框 */
+.insight {
+  background: var(--bg-subtle); border: 1px solid var(--border-light);
+  border-radius: var(--radius-md); padding: 22px 26px; margin: 26px 0;
+}
+.insight .t { font-weight: 700; font-size: 0.92rem; margin-bottom: 8px; }
+.insight .b { font-size: 0.96rem; color: var(--text-secondary); }
+
+/* 提示词卡 */
+.prompt-card { border: 1px solid var(--border); border-radius: var(--radius-md); margin: 24px 0; overflow: hidden; }
+.prompt-head {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 11px 18px; background: var(--bg-subtle); border-bottom: 1px solid var(--border-light);
+}
+.prompt-title { font-size: 0.8rem; font-weight: 600; }
+.copy-btn {
+  font-size: 0.76rem; font-weight: 500; padding: 5px 14px;
+  border: 1px solid var(--border); background: var(--white); color: var(--text-secondary);
+  border-radius: 999px; cursor: pointer; transition: all var(--transition); font-family: var(--font);
+}
+.copy-btn:hover { background: var(--text); border-color: var(--text); color: var(--white); }
+.copy-btn.copied { background: var(--green); border-color: var(--green); color: var(--white); }
+.prompt-body { padding: 18px; background: var(--text); }
+.prompt-text {
+  font-family: var(--font-mono); font-size: 0.85rem; line-height: 1.75;
+  color: #f5f5f7; white-space: pre-wrap; word-break: break-word; user-select: all;
+}
+
+/* 表格 */
+.compare-table { width: 100%; border-collapse: collapse; margin: 22px 0; font-size: 0.92rem; }
+.compare-table th {
+  background: var(--bg-subtle); padding: 11px 14px; text-align: left;
+  font-weight: 600; color: var(--text); border: 1px solid var(--border-light);
+}
+.compare-table td { padding: 11px 14px; border: 1px solid var(--border-light); color: var(--text-secondary); vertical-align: top; }
+
+/* ============ 选择题（核心练习组件） ============ */
+.quiz {
+  background: var(--bg-subtle); border: 1px solid var(--border-light);
+  border-radius: var(--radius-lg); padding: 30px 32px; margin: 32px 0;
+}
+.quiz-head { display: flex; align-items: baseline; gap: 10px; margin-bottom: 14px; }
+.quiz-tag {
+  font-size: 0.68rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+  color: var(--text-muted); flex-shrink: 0;
+}
+.quiz-q { font-size: 1.02rem; font-weight: 600; color: var(--text); line-height: 1.6; }
+.quiz-opts { display: flex; flex-direction: column; gap: 10px; margin-top: 18px; }
+.quiz-opt {
+  display: flex; align-items: flex-start; gap: 12px; width: 100%;
+  padding: 14px 18px; border: 1px solid var(--border); border-radius: var(--radius-sm);
+  background: var(--white); cursor: pointer; transition: all var(--transition);
+  font-size: 0.95rem; color: var(--text-secondary); text-align: left; font-family: var(--font); line-height: 1.6;
+}
+.quiz-opt:hover { border-color: var(--text); }
+.quiz-opt .letter {
+  width: 24px; height: 24px; border-radius: 50%; border: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 0.75rem; font-weight: 600; flex-shrink: 0; margin-top: 1px; color: var(--text-muted);
+}
+.quiz-opt.correct { border-color: var(--green); background: rgba(29,111,66,0.05); }
+.quiz-opt.correct .letter { border-color: var(--green); color: var(--green); }
+.quiz-opt.wrong { border-color: var(--red); background: rgba(215,0,21,0.04); }
+.quiz-opt.wrong .letter { border-color: var(--red); color: var(--red); }
+.quiz-opt.dim { opacity: 0.5; }
+.quiz-fb { display: none; margin-top: 16px; padding: 16px 20px; border-radius: var(--radius-sm); font-size: 0.93rem; line-height: 1.7; }
+.quiz-fb.show { display: block; animation: fadeIn 0.25s ease; }
+.quiz-fb.ok { background: rgba(29,111,66,0.07); border: 1px solid rgba(29,111,66,0.25); }
+.quiz-fb.no { background: rgba(215,0,21,0.05); border: 1px solid rgba(215,0,21,0.2); }
+.quiz-fb .verdict { font-weight: 700; margin-bottom: 6px; }
+.quiz-fb.ok .verdict { color: var(--green); }
+.quiz-fb.no .verdict { color: var(--red); }
+.quiz-fb .expl { color: var(--text-secondary); }
+
+/* 提示词 / 步骤 */
+.steps { counter-reset: step; list-style: none; padding-left: 0; margin: 20px 0; }
+.steps > li { counter-increment: step; position: relative; padding-left: 46px; margin-bottom: 22px; color: var(--text-secondary); }
+.steps > li::before {
+  content: counter(step); position: absolute; left: 0; top: 2px;
+  width: 28px; height: 28px; border-radius: 50%; border: 1.5px solid var(--text);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 0.8rem; font-weight: 600; color: var(--text); background: var(--white);
+}
+
+/* 避坑 */
+.pitfall { display: flex; gap: 18px; padding: 22px 26px; margin: 14px 0; background: var(--white); border: 1px solid var(--border); border-radius: var(--radius-md); box-shadow: var(--shadow-card); align-items: flex-start; }
+.pitfall .num { width: 30px; height: 30px; border-radius: 50%; background: var(--text); color: var(--white); display: flex; align-items: center; justify-content: center; font-weight: 600; font-size: 0.82rem; flex-shrink: 0; }
+.pitfall .body { flex: 1; }
+.pitfall .title { font-weight: 700; font-size: 0.95rem; margin-bottom: 4px; }
+.pitfall .desc { font-size: 0.9rem; color: var(--text-secondary); margin-bottom: 8px; }
+.pitfall .fix { font-family: var(--font-mono); font-size: 0.8rem; background: var(--bg-subtle); border: 1px solid var(--border); padding: 8px 12px; border-radius: 8px; cursor: pointer; display: inline-block; transition: all var(--transition); color: var(--text); }
+.pitfall .fix:hover { background: var(--text); color: var(--white); }
+
+/* 脑洞 */
+.brainlab { border: 1px solid var(--text); border-radius: var(--radius-lg); padding: 40px; margin: 40px 0; }
+.brainlab .lab { margin-top: 30px; }
+.brainlab .lab + .lab { border-top: 1px solid var(--border-light); padding-top: 30px; }
+.brainlab .lab-num { font-size: 0.74rem; font-weight: 600; color: var(--text-muted); letter-spacing: 0.06em; margin-bottom: 8px; }
+.brainlab .lab-title { font-size: 1.08rem; font-weight: 700; margin-bottom: 8px; }
+.brainlab .lab-desc { font-size: 0.94rem; color: var(--text-secondary); }
+.brainlab .lab-tags { display: flex; gap: 8px; margin-top: 12px; flex-wrap: wrap; }
+.brainlab .lab-tag { font-size: 0.7rem; font-weight: 500; padding: 3px 12px; border: 1px solid var(--border); border-radius: 999px; color: var(--text-muted); }
+
+/* 成就 */
+.ach-wall { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 14px; margin: 26px 0; }
+.ach {
+  background: var(--bg-subtle); border: 1px solid var(--border-light);
+  border-radius: var(--radius-md); padding: 22px 14px; text-align: center;
+  opacity: 0.5; filter: grayscale(1); transition: all var(--transition);
+}
+.ach.unlocked { opacity: 1; filter: none; background: var(--text); border-color: var(--text); }
+.ach .icon { font-size: 1.7rem; display: block; margin-bottom: 8px; }
+.ach .name { font-size: 0.88rem; font-weight: 700; color: var(--text-secondary); }
+.ach .desc { font-size: 0.72rem; color: var(--text-muted); margin-top: 3px; }
+.ach.unlocked .name { color: var(--white); }
+.ach.unlocked .desc { color: rgba(255,255,255,0.7); }
+
+/* 底部导航 */
+.bottom-nav { display: flex; justify-content: space-between; align-items: center; padding: 36px 0 8px; margin-top: 56px; border-top: 1px solid var(--border); gap: 12px; }
+.nav-btn {
+  display: inline-flex; align-items: center; gap: 8px; padding: 10px 20px;
+  border: 1px solid var(--border); border-radius: 999px; background: var(--white);
+  color: var(--text-secondary); cursor: pointer; transition: all var(--transition);
+  font-size: 0.86rem; font-family: var(--font); font-weight: 500;
+}
+.nav-btn:hover { border-color: var(--text); color: var(--text); }
+.nav-btn.next { margin-left: auto; }
+
+/* 滚动条 */
+::-webkit-scrollbar { width: 5px; height: 5px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--text-muted); }
+
+@keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+/* 移动端 */
+@media (max-width: 768px) {
+  .hero { padding: 48px 0 36px; }
+  .hero-cover { margin-bottom: 28px; border-radius: var(--radius-md); }
+  .harness-badge { bottom: 12px; right: 12px; padding: 6px 14px; font-size: 0.76rem; }
+  .harness-badge svg { width: 15px; height: 15px; }
+  .hero-title { font-size: 2.2rem; }
+  .part-title { font-size: 1.7rem; }
+  .sec-title { font-size: 1.3rem; }
+  .quiz { padding: 24px 20px; }
+  .main { padding: calc(var(--topbar-h) + 24px) 18px 64px; }
+  .hero-stats { gap: 24px; }
+  .toc-panel { width: 84%; }
+  .brand { max-width: 200px; }
+  .read-panel { position: fixed; top: 58px; right: 12px; width: 240px; }
+  .compare-table { display: block; overflow-x: auto; }
+  .compare-table th, .compare-table td { white-space: nowrap; }
+  .compare-table td code { white-space: normal; }
+}
+</style>
+</head>
+<body>
+
+<!-- 顶部导航 -->
+<header class="topbar">
+  <div class="topbar-inner">
+    <span class="brand">DeepSeek Harness · 了解 · 使用 · 开发 · 创造</span>
+    <div class="top-actions">
+      <div class="read-wrap">
+        <button class="read-btn" onclick="toggleReadPanel(event)" title="阅读设置">Aa</button>
+        <div class="read-panel" id="readPanel" onclick="event.stopPropagation()">
+          <div class="read-row">
+            <span class="read-label">字号</span>
+            <div class="read-control">
+              <button class="read-btn-sm" onclick="fontAdj(-1)" id="fsMinus" aria-label="减小字号">−</button>
+              <span class="read-val" id="fsVal">17 px</span>
+              <button class="read-btn-sm" onclick="fontAdj(1)" id="fsPlus" aria-label="增大字号">＋</button>
+            </div>
+          </div>
+          <div class="read-row">
+            <span class="read-label">行宽</span>
+            <div class="width-opts">
+              <button class="width-opt" data-w="720" onclick="setWidth(720)">窄</button>
+              <button class="width-opt" data-w="840" onclick="setWidth(840)">标准</button>
+              <button class="width-opt" data-w="960" onclick="setWidth(960)">宽</button>
+            </div>
+          </div>
+          <div class="read-note">设置会自动保存，下次打开仍生效。</div>
+        </div>
+      </div>
+      <button class="toc-btn" onclick="toggleToc()">目录</button>
+    </div>
+  </div>
+  <div class="top-progress" id="progressFill"></div>
+</header>
+
+<!-- 目录抽屉 -->
+<div class="toc-overlay" id="tocOverlay" onclick="closeToc()">
+  <div class="toc-panel" onclick="event.stopPropagation()">
+    <div class="toc-header">
+      <span class="toc-header-title">目录</span>
+      <button class="toc-close" onclick="closeToc()">关闭</button>
+    </div>
+    <div class="toc-list" id="tocList"></div>
+  </div>
+</div>
+
+<main class="main">
+
+<!-- ==================== HERO ==================== -->
+<section class="hero">
+  <div class="hero-cover">
+    <img src="cover.jpg" alt="DeepSeek Harness 了解·使用·开发·创造全教程 —— 网页版封面">
+    <div class="harness-badge">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+      DeepSeek Harness
+    </div>
+  </div>
+  <div class="hero-badge">零代码 · 全民可学 · 从认知到创造</div>
+  <h1 class="hero-title">DeepSeek Harness<br>了解·使用·开发·创造</h1>
+  <p class="hero-sub">
+    每天有无数人和 AI 聊天，但几乎没人让 AI 真正动手做事。<br>
+    这本教程不讲玄学，不堆术语——它带你一步步理解：AI 为什么需要身体，如何驾驭一个能动手的 AI，如何给它装上新能力，最终如何设计你自己的 AI 员工。
+  </p>
+  <div class="hero-stats">
+    <div class="hero-stat"><div class="num">42</div><div class="label">节系统课程</div></div>
+    <div class="hero-stat"><div class="num" id="heroMastery">0/53</div><div class="label">道练习已掌握</div></div>
+    <div class="hero-stat"><div class="num">4</div><div class="label">个认知阶段</div></div>
+    <div class="hero-stat"><div class="num">0</div><div class="label">行代码要求</div></div>
+  </div>
+</section>
+
+<!-- ==================== PART 0 序言 ==================== -->
+<div class="part-divider">
+  <div class="part-label">序言</div>
+  <div class="part-title">这本书在讲什么</div>
+</div>
+
+<section class="section" id="preface">
+  <div class="sec-kicker">序言 · 为什么值得读</div>
+  <h2 class="sec-title">给 AI 装上身体：一次认知的升级</h2>
+  <div class="prose">
+    <p>先做一个思想实验。想象一个极聪明的人：学识渊博、反应敏捷、什么都知道一点。但这个人被关在一间没有窗户的房间里，与外界唯一的联系是一扇小窗。你递字条进去，他递字条出来。他能写出人类历史上最好的文章，但他看不到你的文件、碰不到你的电脑、记不住上周的话、也无法同时处理十件事。</p>
+    <p>这个人，就是今天的通用大模型（LLM）。它拥有惊人的"大脑"，却<strong>没有身体</strong>。而 DeepSeek Harness 只做一件事：<strong>给这个大脑装上身体</strong>——眼睛（能读文件）、手（能改文件、跑命令）、脚（能上网）、分身（能同时干很多活）、意志力（能坚持做完长任务）。</p>
+    <blockquote>整本书只有一个核心命题：<strong>智能不只是"想"，而是"想"与"做"的闭环。</strong>所有章节都在展开这句话。</blockquote>
+    <p>这本书分四个阶段，对应你认知的四次跃迁：</p>
+    <ul>
+      <li><strong>了解（0→1）</strong>：AI 为什么需要身体？Agent 到底是什么？为什么"一切皆插件"是一个深刻的设计思想？</li>
+      <li><strong>使用（1→10）</strong>：如何像管理者一样，用对话指挥这个数字员工完成真实任务。</li>
+      <li><strong>开发（10→100）</strong>：如何从生态里挑选插件、用对话自制插件、把插件组合成新系统。</li>
+      <li><strong>创造（100→∞）</strong>：如何设计你自己的 Agent——规划、记忆、工具的深度理论与完整实战。</li>
+    </ul>
+    <p>每个小节末尾都有一道选择题。它不是考试，是<strong>即时验证</strong>——答完立刻看到解析，知道自己哪里想偏了，再继续往下。整套书约 45 道题，全部答完，你就完成了这次认知升级。</p>
+  </div>
+</section>
+
+<!-- ==================== PART 1 了解 ==================== -->
+<div class="part-divider" id="part1">
+  <div class="part-label">Part 1 · 了解（0→1）</div>
+  <div class="part-title">AI 为什么需要身体</div>
+  <div class="part-desc">十个概念，一次认知的奠基。读完这一部分，你能向任何人讲清楚：Agent 和聊天机器人的本质区别。</div>
+</div>
+
+<!-- 1.1 -->
+<section class="section" id="s11">
+  <div class="sec-kicker">1.1 · 概念</div>
+  <h2 class="sec-title">LLM 是什么：一台预测下一个词的机器</h2>
+  <div class="prose">
+    <p>所有对 AI 的敬畏或恐惧，都源于一个误会：以为 AI 是"懂"你的。把它讲得朴素一点——<strong>一个大语言模型（LLM）是一台极其擅长预测"下一个词"的机器</strong>。</p>
+    <p>你输入一句话，它计算最合理的下一个词是什么，然后把这个词接上去，继续预测下一个，直到组成一段完整的话。它没有"理解"，只有<strong>统计规律</strong>——只不过这个规律是从海量文本里学出来的，规模大到产生了一种接近"理解"的表象。</p>
+    <p>接受这个事实，很多现象立刻有了答案：</p>
+    <ul>
+      <li><strong>它没有记忆</strong>——它不能"记得"上周的对话，除非你把内容重新放进它的上下文里。</li>
+      <li><strong>它没有手</strong>——它不能真的读你磁盘上的文件、运行你的代码，只能"谈论"这些事。</li>
+      <li><strong>它没有意愿</strong>——它不会主动开始、不会坚持、不会记得"我还有任务没完成"。</li>
+    </ul>
+    <div class="insight">
+      <div class="t">认知要点</div>
+      <div class="b">大模型的聪明程度早已够用。真正限制它价值的，是它<strong>没有身体</strong>——无法接触真实世界、无法留下持久痕迹、无法自主行动。所以，谁能给 LLM 装上身体，谁就释放了它被封印的价值。</div>
+    </div>
+    <div class="quiz" id="q1">
+      <div class="quiz-head"><span class="quiz-tag">练习 1.1</span></div>
+      <div class="quiz-q">关于大语言模型（LLM）的本质，下列说法正确的是？</div>
+      <div class="quiz-opts">
+        <button class="quiz-opt" data-opt="A" onclick="answer('q1',this,'C')"><span class="letter">A</span>它能够真正"理解"你说的话，并记住所有历史对话</button>
+        <button class="quiz-opt" data-opt="B" onclick="answer('q1',this,'C')"><span class="letter">B</span>它能直接读取你电脑上的文件并帮你修改</button>
+        <button class="quiz-opt" data-opt="C" onclick="answer('q1',this,'C')"><span class="letter">C</span>它是一台极其擅长预测"下一个词"的机器，没有身体、没有持久记忆</button>
+        <button class="quiz-opt" data-opt="D" onclick="answer('q1',this,'C')"><span class="letter">D</span>它和人类一样有"意愿"，会主动开始做事</button>
+      </div>
+      <div class="quiz-fb" id="q1fb"></div>
+    </div>
+  </div>
+</section>
+
+<!-- 1.2 -->
+<section class="section" id="s12">
+  <div class="sec-kicker">1.2 · 概念</div>
+  <h2 class="sec-title">"没有身体"意味着什么：三个限制</h2>
+  <div class="prose">
+    <p>把 LLM 的三个限制说得更具体一点，因为它们决定了后面所有内容的设计逻辑：</p>
+    <ul>
+      <li><strong>限制一：没有记忆。</strong>它的"记忆"只是当前对话窗口里的文字。对话一关，什么都留不下。它记不住你的偏好、你的项目背景、你上周让它做的事——除非你反复提供，或者让它把信息<strong>写进文件</strong>。</li>
+      <li><strong>限制二：没有工具。</strong>它不能读文件、不能执行命令、不能上网。它只能"知道"训练数据里的事，对真实世界的现状一无所知——除非我们给它提供工具。</li>
+      <li><strong>限制三：没有行动。</strong>就算它知道该怎么做，也不会动手。它不会创建文件、不会运行程序、不会持续推进——除非有一套机制在它"想清楚"之后替它执行。</li>
+    </ul>
+    <p>看到这里你应该已经意识到：<strong>聊天软件里的 AI，只是把这三重封印里的 AI 给你用。</strong>而 Harness 这类"智能体框架"存在的全部理由，就是一层层解开这三重封印。</p>
+    <div class="insight">
+      <div class="t">认知要点</div>
+      <div class="b">记不住 → 靠文件补；不能做 → 靠工具补；不行动 → 靠循环机制补。理解了这三个限制，你就理解了 Harness 所有设计的出发点。</div>
+    </div>
+    <div class="quiz" id="q2">
+      <div class="quiz-head"><span class="quiz-tag">练习 1.2</span></div>
+      <div class="quiz-q">以下哪一项，<strong>不是</strong> LLM 的固有限制？</div>
+      <div class="quiz-opts">
+        <button class="quiz-opt" data-opt="A" onclick="answer('q2',this,'D')"><span class="letter">A</span>无法记住关闭后的对话内容</button>
+        <button class="quiz-opt" data-opt="B" onclick="answer('q2',this,'D')"><span class="letter">B</span>无法直接读取或修改电脑文件</button>
+        <button class="quiz-opt" data-opt="C" onclick="answer('q2',this,'D')"><span class="letter">C</span>无法主动开始并坚持完成一个任务</button>
+        <button class="quiz-opt" data-opt="D" onclick="answer('q2',this,'D')"><span class="letter">D</span>能够生成非常自然流畅、接近人类水平的文字</button>
+      </div>
+      <div class="quiz-fb" id="q2fb"></div>
+    </div>
+    <details>
+      <summary><span class="tag">进阶</span> Token：AI 世界的"字数"</summary>
+      <div class="details-body">
+        <p>AI 处理文字的最小单位不是"字"，而是 <strong>Token（词元）</strong>——大致是"半个到两个汉字"或"三分之一个英文单词"。一句话会被拆成一串 token 喂给模型。</p>
+        <p>为什么你要知道它？因为三个现实：</p>
+        <ul>
+          <li><strong>长度</strong>：模型一次能处理的 token 数有上限（上下文窗口）。你贴的文档越长，占的 token 越多，留给对话的越少。</li>
+          <li><strong>成本</strong>：按 token 计费。同一段话，中文比英文贵（token 更密）。"让它总结这份 100 页文档"可能比你想的贵。</li>
+          <li><strong>质量</strong>：token 数也影响质量——窗口塞太满，模型容易"看不清"关键信息。</li>
+        </ul>
+        <p>你现在不用记数字，只需记住：<strong>把重要的东西放在对话里靠前、靠后（模型通常更注意开头和结尾），无关内容别堆进上下文</strong>。这就是为什么"先让它读文件再讨论"比"把整个文件贴进对话"更聪明的道理。</p>
+      </div>
+    </details>
+  </div>
+</section>
+
+<!-- 1.3 -->
+<section class="section" id="s13">
+  <div class="sec-kicker">1.3 · 概念</div>
+  <h2 class="sec-title">Agent：思考与行动的闭环</h2>
+  <div class="prose">
+    <p>现在，给那台预测机器装上最基本的"身体"——让它能调用工具，并把工具的结果拿回来继续思考。于是它第一次拥有了一个循环：</p>
+    <div class="insight">
+      <div class="t">Agent 闭环（核心模型）</div>
+      <div class="b"><strong>思考</strong>（读需求，决定下一步做什么）→ <strong>行动</strong>（调用一个工具）→ <strong>观察</strong>（看工具返回了什么）→ <strong>再思考</strong>（做对了吗？还差什么？）→ 循环，直到任务完成。</div>
+    </div>
+    <p>这个循环，就是"Agent（智能体）"的定义。一个能自主循环的 AI，不再被动等你的下一句话，而是<strong>自己决定下一步做什么</strong>。</p>
+    <p>为什么闭环是关键？想想你自己做事的方式：翻译一篇文章时，你不会指望一次成功——你先翻，再检查，改不通顺的地方，再检查……Agent 也一样。它靠的不是"第一次就答对"，而是<strong>通过多轮反馈逼近正确答案</strong>。</p>
+    <p>所以你以后看到 AI"想很久"、连续调用工具，那不是卡住了——那是闭环在正常工作。</p>
+    <div class="quiz" id="q3">
+      <div class="quiz-head"><span class="quiz-tag">练习 1.3</span></div>
+      <div class="quiz-q">Agent 的核心工作方式是？</div>
+      <div class="quiz-opts">
+        <button class="quiz-opt" data-opt="A" onclick="answer('q3',this,'B')"><span class="letter">A</span>一次性给出最终答案，从不返工</button>
+        <button class="quiz-opt" data-opt="B" onclick="answer('q3',this,'B')"><span class="letter">B</span>"思考→行动→观察→再思考"的闭环，靠多轮反馈逼近答案</button>
+        <button class="quiz-opt" data-opt="C" onclick="answer('q3',this,'B')"><span class="letter">C</span>等待用户把每一步指令都喂给它才动一步</button>
+        <button class="quiz-opt" data-opt="D" onclick="answer('q3',this,'B')"><span class="letter">D</span>直接访问并修改用户电脑上的所有文件</button>
+      </div>
+      <div class="quiz-fb" id="q3fb"></div>
+    </div>
+    <div class="quiz" id="q40">
+      <div class="quiz-head"><span class="quiz-tag">练习 1.3</span></div>
+      <div class="quiz-q">在闭环的"观察"环节，Agent 做的是什么？</div>
+      <div class="quiz-opts">
+        <button class="quiz-opt" data-opt="A" onclick="answer('q40',this,'B')"><span class="letter">A</span>决定下一句话怎么说</button>
+        <button class="quiz-opt" data-opt="B" onclick="answer('q40',this,'B')"><span class="letter">B</span>查看刚才调用的工具返回了什么结果</button>
+        <button class="quiz-opt" data-opt="C" onclick="answer('q40',this,'B')"><span class="letter">C</span>把结果直接发给用户，不等确认</button>
+        <button class="quiz-opt" data-opt="D" onclick="answer('q40',this,'B')"><span class="letter">D</span>关闭对话</button>
+      </div>
+      <div class="quiz-fb" id="q40fb"></div>
+    </div>
+  </div>
+</section>
+
+<!-- 1.4 -->
+<section class="section" id="s14">
+  <div class="sec-kicker">1.4 · 认知</div>
+  <h2 class="sec-title">为什么"闭环"让 AI 从复读机变成执行者</h2>
+  <div class="prose">
+    <p>单次问答再聪明，也只是"预测"。一旦让 AI 的行动结果<strong>回流</strong>到它的下一次思考里，性质就变了——它开始拥有"经验"。</p>
+    <p>打个比方：一个只会背菜谱的厨师（普通聊天 AI），和一个"做一道菜→尝一口→调整→再做"的厨师（Agent），谁的菜会越来越好？显然是后者。闭环的本质，是<strong>把试错成本内化到了 AI 自己的工作过程里</strong>。</p>
+    <p>这也解释了为什么"提示词"那么重要：因为你给的是它<strong>第一轮</strong>的思考起点。起点越清晰，闭环收敛得越快；起点模糊，它就得靠试错绕路。</p>
+    <div class="quiz" id="q4">
+      <div class="quiz-head"><span class="quiz-tag">练习 1.4</span></div>
+      <div class="quiz-q">"闭环让 AI 从复读机变成执行者"，这句话的核心意思是？</div>
+      <div class="quiz-opts">
+        <button class="quiz-opt" data-opt="A" onclick="answer('q4',this,'C')"><span class="letter">A</span>AI 从此不会犯错</button>
+        <button class="quiz-opt" data-opt="B" onclick="answer('q4',this,'C')"><span class="letter">B</span>AI 的答案从此不需要用户确认</button>
+        <button class="quiz-opt" data-opt="C" onclick="answer('q4',this,'C')"><span class="letter">C</span>AI 能把行动结果拿回来继续思考，通过多轮反馈逼近正确答案</button>
+        <button class="quiz-opt" data-opt="D" onclick="answer('q4',this,'C')"><span class="letter">D</span>AI 会主动帮用户做任何事而不需要任何指令</button>
+      </div>
+      <div class="quiz-fb" id="q4fb"></div>
+    </div>
+  </div>
+</section>
+
+<!-- 1.5 -->
+<section class="section" id="s15">
+  <div class="sec-kicker">1.5 · 概念</div>
+  <h2 class="sec-title">工具：能力即边界</h2>
+  <div class="prose">
+    <p>闭环需要"行动"，行动需要"手脚"。在 AI 的世界里，手脚有一个专门的名字：<strong>工具（Tools）</strong>。</p>
+    <p>工具是 Agent 可以调用的、封装好的功能——读文件、写文件、搜索内容、执行命令、上网搜索……每个工具都是一只手，做一类具体的事。</p>
+    <p>这里有一条值得刻进脑子里的公式：</p>
+    <blockquote><strong>一个 Agent 的能力边界 ≈ 它拥有的工具集合。</strong></blockquote>
+    <p>没有文件工具，它再聪明也读不了你的文件；给它 30 个工具，它就比只会聊天的 AI 多 30 种"做事"的方式。所以，当你想让 AI 做一件新事时，第一个问题永远是：<strong>"它有没有对应的工具？没有的话，能不能装一个、造一个？"</strong>——这个问题会贯穿这本书的后半部分。</p>
+    <div class="quiz" id="q5">
+      <div class="quiz-head"><span class="quiz-tag">练习 1.5</span></div>
+      <div class="quiz-q">"一个 Agent 的能力边界 ≈ 它拥有的工具集合"，这句话的含义是？</div>
+      <div class="quiz-opts">
+        <button class="quiz-opt" data-opt="A" onclick="answer('q5',this,'B')"><span class="letter">A</span>Agent 的聪明程度取决于模型大小</button>
+        <button class="quiz-opt" data-opt="B" onclick="answer('q5',this,'B')"><span class="letter">B</span>Agent 能做什么事，基本由它能调用哪些工具决定</button>
+        <button class="quiz-opt" data-opt="C" onclick="answer('q5',this,'B')"><span class="letter">C</span>工具越多，Agent 一定越聪明</button>
+        <button class="quiz-opt" data-opt="D" onclick="answer('q5',this,'B')"><span class="letter">D</span>没有工具的 Agent 无法理解用户的话</button>
+      </div>
+      <div class="quiz-fb" id="q5fb"></div>
+    </div>
+  </div>
+</section>
+
+<!-- 1.6 -->
+<section class="section" id="s16">
+  <div class="sec-kicker">1.6 · 认知</div>
+  <h2 class="sec-title">认识 Harness 的"标准手脚"</h2>
+  <div class="prose">
+    <p>光说概念不落地，等于没说。Harness 出厂时就带了一组"标准手脚"，认识它们，你就知道它能做什么：</p>
+    <table class="compare-table">
+      <thead><tr><th>工具</th><th>做什么</th><th>比喻</th></tr></thead>
+      <tbody>
+        <tr><td><code>read</code> / <code>write</code> / <code>edit</code></td><td>读、写、改文件</td><td>眼睛与手</td></tr>
+        <tr><td><code>glob</code> / <code>grep</code></td><td>按文件名找文件 / 按内容搜文字</td><td>雷达</td></tr>
+        <tr><td><code>pwsh</code></td><td>执行命令行指令（几乎能操作一切）</td><td>万能手</td></tr>
+        <tr><td><code>web_search</code></td><td>上网搜索最新信息</td><td>触角</td></tr>
+        <tr><td><code>read_image</code></td><td>查看图片内容</td><td>视觉</td></tr>
+        <tr><td><code>subagent</code></td><td>派出分身做独立任务（后面详谈）</td><td>分身术</td></tr>
+      </tbody>
+    </table>
+    <p>不需要背这张表——但请记住一个观察：<strong>这些工具没有一个是"聊天"能力，全是"做事"能力。</strong>这正是 Harness 的定位：它不生产更会聊天的 AI，它生产会做事的 AI。</p>
+    <div class="quiz" id="q6">
+      <div class="quiz-head"><span class="quiz-tag">练习 1.6</span></div>
+      <div class="quiz-q">你想让 AI"找出项目里所有包含 TODO 注释的代码行"，最合适的工具是？</div>
+      <div class="quiz-opts">
+        <button class="quiz-opt" data-opt="A" onclick="answer('q6',this,'C')"><span class="letter">A</span>read（读文件）</button>
+        <button class="quiz-opt" data-opt="B" onclick="answer('q6',this,'C')"><span class="letter">B</span>glob（按文件名查找）</button>
+        <button class="quiz-opt" data-opt="C" onclick="answer('q6',this,'C')"><span class="letter">C</span>grep（按内容搜索）</button>
+        <button class="quiz-opt" data-opt="D" onclick="answer('q6',this,'C')"><span class="letter">D</span>web_search（上网搜索）</button>
+      </div>
+      <div class="quiz-fb" id="q6fb"></div>
+    </div>
+    <div class="quiz" id="q41">
+      <div class="quiz-head"><span class="quiz-tag">练习 1.6</span></div>
+      <div class="quiz-q">以下哪一项，<strong>不属于</strong> Harness 的标准工具？</div>
+      <div class="quiz-opts">
+        <button class="quiz-opt" data-opt="A" onclick="answer('q41',this,'D')"><span class="letter">A</span>read（读文件）</button>
+        <button class="quiz-opt" data-opt="B" onclick="answer('q41',this,'D')"><span class="letter">B</span>grep（搜内容）</button>
+        <button class="quiz-opt" data-opt="C" onclick="answer('q41',this,'D')"><span class="letter">C</span>pwsh（执行命令）</button>
+        <button class="quiz-opt" data-opt="D" onclick="answer('q41',this,'D')"><span class="letter">D</span>dream（替用户做梦）</button>
+      </div>
+      <div class="quiz-fb" id="q41fb"></div>
+    </div>
+  </div>
+</section>
+
+<!-- 1.7 -->
+<section class="section" id="s17">
+  <div class="sec-kicker">1.7 · 思想 · 之一</div>
+  <h2 class="sec-title">一切皆插件：现象</h2>
+  <div class="prose">
+    <p>如果你只从这本书带走一个概念，请带走这一个：<strong>一切皆插件</strong>。</p>
+    <p>在 Harness 里，这不是一句口号，而是字面的事实。打开它的"身体"看——工具是插件，技能是插件，界面是插件，目标系统是插件，子代理调度是插件，甚至"上下文管理"本身也是插件。整个系统不是一台浇铸成型的机器，而是一堆积木：<strong>每一块都可以单独拆下、单独替换、单独新增</strong>。</p>
+    <p>先记住这个现象，然后我们花四节篇幅，回答一个配得上它的问题：<strong>为什么？</strong>为什么 Harness 的设计者要费这么大的力气，把一个系统拆得七零八落？直接做一个"一步到位"的完美工具不是更省事吗？</p>
+    <div class="insight">
+      <div class="t">本专章的路线</div>
+      <div class="b">现象（1.7）→ 历史（1.8）→ 哲学（1.9）→ 本质与意义（1.10）。看完这四节，你会明白"一切皆插件"不是 Harness 的一个功能，而是人类文明的一条底层法则——AI 只是最新的继承者。</div>
+    </div>
+    <div class="quiz" id="q7">
+      <div class="quiz-head"><span class="quiz-tag">练习 1.7</span></div>
+      <div class="quiz-q">"一切皆插件"在 Harness 中的字面含义是？</div>
+      <div class="quiz-opts">
+        <button class="quiz-opt" data-opt="A" onclick="answer('q7',this,'C')"><span class="letter">A</span>所有功能都是官方一次性开发好并锁死的</button>
+        <button class="quiz-opt" data-opt="B" onclick="answer('q7',this,'C')"><span class="letter">B</span>只有第三方开发者才能扩展，普通用户不行</button>
+        <button class="quiz-opt" data-opt="C" onclick="answer('q7',this,'C')"><span class="letter">C</span>工具、技能、界面、目标系统等每个能力都是一块可单独拆装、替换、新增的积木</button>
+        <button class="quiz-opt" data-opt="D" onclick="answer('q7',this,'C')"><span class="letter">D</span>插件只能用来美化界面，不影响核心能力</button>
+      </div>
+      <div class="quiz-fb" id="q7fb"></div>
+    </div>
+  </div>
+</section>
+
+<!-- 1.8 历史篇 -->
+<section class="section" id="s17b">
+  <div class="sec-kicker">1.8 · 思想 · 之二</div>
+  <h2 class="sec-title">历史：可组合性是人类文明的第一推动力</h2>
+  <div class="prose">
+    <p>"一切皆插件"听起来像现代软件的概念，但它其实是人类文明最古老、最根本的法则。让我们沿着历史走一遍，你会发现同一个模式反复出现：</p>
+
+    <h4>字母：26 个符号，组合出所有语言</h4>
+    <p>公元前 2000 年，人类还在一笔一画地刻写数千个象形符号。腓尼基人做了一件"减法"：把语言拆解成<strong>极少数可复用的部件</strong>——22 个字母。这听起来像是"损失"（从几千个符号减到 22 个），但结果是革命性的：用 22 个积木，你能拼出任何词语、任何句子、任何思想。今天地球上所有拼音文字，都是这套"小部件自由组合"的后代。<strong>文明的识字率，是被"可组合性"解放的。</strong></p>
+
+    <h4>基因：4 个碱基，组合出所有生命</h4>
+    <p>地球上有上千万个物种，从细菌到蓝鲸到人类。它们共享同一套"积木"——4 种碱基（A、T、C、G）。所有生命的差异，不是碱基种类的差异，而是<strong>组合方式</strong>的差异。生命没有"为每个物种单独造一套积木"，它只造了 4 块，然后用 38 亿年去组合它们。<strong>生物多样性的上限，不是由部件数量决定，而是由组合空间决定。</strong></p>
+
+    <h4>Unix：一个程序的哲学，半个世纪的遗产</h4>
+    <p>1970 年代，Unix 操作系统的设计者立下三条原则：<strong>每个程序只做一件事，并把它做好；程序之间用简单的接口协作；小工具自由组合成强大系统</strong>。ls 只列文件，grep 只搜内容，sort 只排序——每一个都微不足道。但 <code>ls | grep "log" | sort</code> 这一条命令，就把三个小工具组合成了一个"查找日志并排序"的新工具。Unix 精神统治了今天几乎所有的软件世界，靠的不是某个万能程序，而是<strong>接口</strong>。</p>
+
+    <h4>回到 Harness</h4>
+    <p>现在你再看"一切皆插件"，它就不是一个软件设计了，而是一条被验证了 4000 年的文明法则的最新应用：<strong>把系统拆成可复用的最小部件，让组合产生超越任何单件的可能。</strong>字母如此，基因如此，Unix 如此，Harness 如此。</p>
+
+    <div class="insight">
+      <div class="t">一针见血</div>
+      <div class="b">凡是伟大的系统，都是可组合的；凡是封闭的系统，都会停滞。这不是巧合——<strong>组合是复杂世界唯一被验证过的扩展方式</strong>。单一部件的"聪明"有上限，而组合的"可能性"没有。</div>
+    </div>
+    <div class="quiz" id="q50">
+      <div class="quiz-head"><span class="quiz-tag">练习 1.8</span></div>
+      <div class="quiz-q">字母（26 个符号）、基因（4 种碱基）、Unix（小工具）、Harness（插件）——它们共有的深层模式是？</div>
+      <div class="quiz-opts">
+        <button class="quiz-opt" data-opt="A" onclick="answer('q50',this,'B')"><span class="letter">A</span>它们都把系统做得越来越复杂、越来越庞大</button>
+        <button class="quiz-opt" data-opt="B" onclick="answer('q50',this,'B')"><span class="letter">B</span>把系统拆成少量可复用的最小部件，靠自由组合产生无限可能</button>
+        <button class="quiz-opt" data-opt="C" onclick="answer('q50',this,'B')"><span class="letter">C</span>它们都依赖一个超级万能的中心部件</button>
+        <button class="quiz-opt" data-opt="D" onclick="answer('q50',this,'B')"><span class="letter">D</span>它们都是近现代才发明的</button>
+      </div>
+      <div class="quiz-fb" id="q50fb"></div>
+    </div>
+  </div>
+</section>
+
+<!-- 1.9 哲学篇 -->
+<section class="section" id="s17c">
+  <div class="sec-kicker">1.9 · 思想 · 之三</div>
+  <h2 class="sec-title">哲学：组合爆炸——能力是乘法，不是加法</h2>
+  <div class="prose">
+    <p>为什么"组合"能有如此大的威力？因为一个数学事实：<strong>组合的空间是爆炸性的，而加法是线性的</strong>。</p>
+    <p>先算一道简单的题。你有 10 块不同的乐高积木：</p>
+    <ul>
+      <li>如果你只<strong>堆叠</strong>它们（加法思维），你得到 10 种"叠法"。</li>
+      <li>如果你让它们<strong>组合</strong>（任取 2 块拼在一起），得到 C(10,2)=45 种组合；任取 3 块，120 种；任取 4 块，210 种……</li>
+      <li>如果你允许<strong>顺序与结构</strong>，10 块积木能拼出的不同造型，是一个天文数字。</li>
+    </ul>
+    <p>这就是<strong>组合爆炸（Combinatorial Explosion）</strong>：部件的数量线性增长，可能性却指数增长。<strong>加法思维的系统，能力随部件数线性增长；组合思维的系统，能力随部件数爆炸式增长。</strong></p>
+
+    <h4>把这件事翻译成 AI</h4>
+    <p>假设 Harness 有 30 个基础插件：读文件、写文件、搜索、上网、执行命令、翻译、总结、派分身……单独看，每一个都是"会做一件事的小工具"。但组合起来：</p>
+    <ul>
+      <li>"搜索 + 读文件 + 总结" = 一个自动调研器</li>
+      <li>"执行命令 + 读文件 + 写文件" = 一个自动运维员</li>
+      <li>"派分身 × 10 + 汇总" = 一个并行处理中心</li>
+    </ul>
+    <p>这些"新能力"没有一个是官方预装的——它们是<strong>组合</strong>的产物。官方只需要维护 30 个部件，却得到了成百上千种可能的系统。这就是为什么"一切皆插件"对 Harness 不是可选项，而是<strong>唯一理性的设计</strong>：造 30 个小而可靠的部件，比造 3000 个"专用系统"高效得多，而且永远追不上组合的速度。</p>
+
+    <div class="insight">
+      <div class="t">一针见血</div>
+      <div class="b">封闭系统赌的是"我把所有功能都做出来"——这是加法，注定有限。开放系统赌的是"我提供可组合的部件，让世界替我做加法"——这是乘法，没有上限。<strong>一切皆插件，就是把自己的增长，押注在整个世界的想象力上。</strong></div>
+    </div>
+    <div class="quiz" id="q51">
+      <div class="quiz-head"><span class="quiz-tag">练习 1.9</span></div>
+      <div class="quiz-q">"组合爆炸"指的是？</div>
+      <div class="quiz-opts">
+        <button class="quiz-opt" data-opt="A" onclick="answer('q51',this,'C')"><span class="letter">A</span>部件数量翻倍，系统能力也最多翻倍</button>
+        <button class="quiz-opt" data-opt="B" onclick="answer('q51',this,'C')"><span class="letter">B</span>部件越多系统越容易崩溃</button>
+        <button class="quiz-opt" data-opt="C" onclick="answer('q51',this,'C')"><span class="letter">C</span>部件数量线性增长，而组合出的可能性爆炸式增长——能力是乘法不是加法</button>
+        <button class="quiz-opt" data-opt="D" onclick="answer('q51',this,'C')"><span class="letter">D</span>只有超级计算机才能运行组合系统</button>
+      </div>
+      <div class="quiz-fb" id="q51fb"></div>
+    </div>
+  </div>
+</section>
+
+<!-- 1.10 本质篇 -->
+<section class="section" id="s17d">
+  <div class="sec-kicker">1.10 · 思想 · 之四</div>
+  <h2 class="sec-title">本质：接口即宪法，可替换即自由</h2>
+  <div class="prose">
+    <p>剥到最底层，"一切皆插件"的本质到底是什么？两个词：<strong>接口</strong>与<strong>可替换</strong>。</p>
+
+    <h4>接口：部件的"共同语言"</h4>
+    <p>积木能拼在一起，不是因为积木本身，而是因为<strong>每块积木的凸点规格一致</strong>。26 个字母能组成所有词语，不是因为字母聪明，而是因为<strong>所有字母遵循同一套书写规则</strong>。4 个碱基能组成所有生命，不是因为碱基特别，而是因为<strong>所有生命共用同一套遗传密码</strong>。</p>
+    <p>那个"共同的规格"，就是<strong>接口</strong>。接口是系统的宪法：它规定了部件之间如何对话。谁遵守宪法，谁就能加入这个系统；接口稳定，系统就稳定；接口开放，系统就开放。<strong>一切皆插件的本质，是先立一部好宪法，然后信任所有守法者。</strong></p>
+
+    <h4>可替换：自由的度量</h4>
+    <p>想想为什么插件系统给你自由：因为<strong>任何部件都是可替换的</strong>。翻译插件不好用？换一个。界面不顺眼？换一个。你甚至可以为同一个位置装上三个候选，让它们公平竞争。在一个一切皆插件的世界里，你永远不会被一个坏部件绑架——<strong>你可以随时换掉任何让你不满意的部分，包括系统自己的一部分</strong>。</p>
+    <p>反过来说，封闭系统的本质是什么？是<strong>不可替换</strong>。你不能换掉它的搜索功能、不能换掉它的界面、不能换掉它的任何一部分——你只能接受它的全部。封闭系统给你的不是"产品"，是"牢笼"；开放系统给你的不是"功能"，是"选择权"。</p>
+
+    <div class="insight">
+      <div class="t">一针见血 · 千古回响</div>
+      <div class="b">人类历史上的每一次解放，本质上都是"可替换性"的胜利：从"只能信国王的话"到"可以自由表达"，从"只能用官方工具"到"可以自己造工具"。一切皆插件，是这种解放精神在 AI 时代的延续——<strong>它宣告：AI 的能力不该由任何一家公司定义，而该由每一个使用者定义</strong>。今天你通过对话给 Harness 加一块积木，和 6000 年前第一个用字母拼出新词的人，做的是同一件事。</div>
+    </div>
+    <div class="quiz" id="q52">
+      <div class="quiz-head"><span class="quiz-tag">练习 1.10</span></div>
+      <div class="quiz-q">"接口即宪法，可替换即自由"——这句话的意思是？</div>
+      <div class="quiz-opts">
+        <button class="quiz-opt" data-opt="A" onclick="answer('q52',this,'D')"><span class="letter">A</span>系统应该由法律来管理，插件都要备案</button>
+        <button class="quiz-opt" data-opt="B" onclick="answer('q52',this,'D')"><span class="letter">B</span>只有大公司才能定义接口，用户只能服从</button>
+        <button class="quiz-opt" data-opt="C" onclick="answer('q52',this,'D')"><span class="letter">C</span>接口和宪法一样，都是用来限制自由的</button>
+        <button class="quiz-opt" data-opt="D" onclick="answer('q52',this,'D')"><span class="letter">D</span>统一的接口规则让部件能自由协作，任何部件可替换——这给了使用者不被绑架的自由</button>
+      </div>
+      <div class="quiz-fb" id="q52fb"></div>
+    </div>
+  </div>
+</section>
+
+<!-- 1.11 意义篇 -->
+<section class="section" id="s17e">
+  <div class="sec-kicker">1.11 · 思想 · 之五</div>
+  <h2 class="sec-title">意义：普通人获得创造权的那一刻</h2>
+  <div class="prose">
+    <p>如果前面三节讲的是"为什么 Harness 要这样设计"，这一节讲它对你意味着什么。</p>
+    <p>在"一切皆插件"之前，软件的能力是<strong>特许经营权</strong>：你想让工具做一件新事，只能等官方"施舍"新功能。官方不做，你就永远没有。这是一堵墙，墙外是创造者，墙内是使用者。</p>
+    <p>插件系统拆掉了这堵墙——但拆墙还不够。真正的革命是第二件事：<strong>制造插件的门槛，从"会编程"降到了"会说话"</strong>。在 Part 3 你会亲手验证：你不需要写一行代码，只需要把需求说清楚，AI 就能替你造出一块新积木。也就是说：</p>
+    <blockquote><strong>历史上第一次，一个普通人可以仅仅靠"描述自己想要什么"，就为正在使用的系统创造全新的能力。</strong>这不是技术新闻，这是文明的转折点——它把"创造权"从少数人的特权，变成了每个人的日常。</blockquote>
+    <p>字母让每个人都能写字，而不只是抄写员；印刷术让每个人都能读书，而不只是教士；插件 + 对话让每个人都能造工具，而不只是程序员。<strong>每一次这样的转折，都意味着人类集体想象力的一次大爆炸。</strong></p>
+    <p>所以你读这本书，不是在"学习一个工具的使用方法"。你在学习一门新的手艺：<strong>如何把想法变成系统</strong>。这门手艺，6000 年前叫"识字"，1970 年代叫"编程"，今天叫"对话"——名字变了，本质没变。</p>
+
+    <div class="insight">
+      <div class="t">本专章的收束</div>
+      <div class="b">现象：Harness 的一切都是插件。历史：可组合性是文明的第一推动力。哲学：组合让能力乘法式增长。本质：接口立宪法，可替换给自由。意义：普通人拿到了创造权。<strong>这一章之后，你再看"一切皆插件"，看到的就不再是一个功能，而是一条贯穿 4000 年的法则——而你已经站在了它最新的一端。</strong></div>
+    </div>
+    <div class="quiz" id="q53">
+      <div class="quiz-head"><span class="quiz-tag">练习 1.11</span></div>
+      <div class="quiz-q">把"制造插件的门槛从'会编程'降到'会说话'"为什么是革命性的？</div>
+      <div class="quiz-opts">
+        <button class="quiz-opt" data-opt="A" onclick="answer('q53',this,'B')"><span class="letter">A</span>因为说话比打字快</button>
+        <button class="quiz-opt" data-opt="B" onclick="answer('q53',this,'B')"><span class="letter">B</span>因为创造能力从此不再需要技术特权，普通人靠"描述需求"就能创造新工具——创造权被民主化了</button>
+        <button class="quiz-opt" data-opt="C" onclick="answer('q53',this,'B')"><span class="letter">C</span>因为 AI 从此不需要编程语言</button>
+        <button class="quiz-opt" data-opt="D" onclick="answer('q53',this,'B')"><span class="letter">D</span>因为插件从此都是免费的</button>
+      </div>
+      <div class="quiz-fb" id="q53fb"></div>
+    </div>
+  </div>
+</section>
+
+<!-- 1.8 -->
+<section class="section" id="s18">
+  <div class="sec-kicker">1.12 · 概念</div>
+  <h2 class="sec-title">上下文：一张会满的桌子</h2>
+  <div class="prose">
+    <p>你有没有遇到过：对话变长后，AI 开始"忘记"你前面说过的关键信息？这不是它变笨了，而是<strong>它的短期记忆满了</strong>。</p>
+    <p>把"上下文窗口"想象成一张桌子：你和 AI 的所有对话都摊在这张桌上。桌子有固定大小，对话越长桌上越挤；塞不下时，早先的内容就会被"推下桌"。<strong>被推下桌的信息，AI 就真的看不到了。</strong></p>
+    <p>Harness 为此设计了"三层记忆"来弥补：</p>
+    <table class="compare-table">
+      <thead><tr><th>记忆层</th><th>对应物</th><th>特点</th></tr></thead>
+      <tbody>
+        <tr><td>短期记忆</td><td>对话上下文</td><td>活在这一轮对话里，窗口有限，会满</td></tr>
+        <tr><td>长期记忆</td><td>文件系统</td><td>把重要信息<strong>写进文件</strong>，永久保留，随时可读</td></tr>
+        <tr><td>目标记忆</td><td>目标系统</td><td>即使对话中断，目标状态也不会丢</td></tr>
+      </tbody>
+    </table>
+    <p>记住一句话：<strong>对话会过期，文件不会。</strong>想让 AI 长久记住什么，就让把它写进文件。</p>
+    <div class="quiz" id="q8">
+      <div class="quiz-head"><span class="quiz-tag">练习 1.8</span></div>
+      <div class="quiz-q">关于"上下文"的说法，正确的是？</div>
+      <div class="quiz-opts">
+        <button class="quiz-opt" data-opt="A" onclick="answer('q8',this,'A')"><span class="letter">A</span>上下文是 AI 此刻能看见的所有文字，有容量上限，满了会遗忘早期内容</button>
+        <button class="quiz-opt" data-opt="B" onclick="answer('q8',this,'A')"><span class="letter">B</span>上下文是无限大的，AI 永远不会忘</button>
+        <button class="quiz-opt" data-opt="C" onclick="answer('q8',this,'A')"><span class="letter">C</span>上下文只存在于联网时，离线就没有</button>
+        <button class="quiz-opt" data-opt="D" onclick="answer('q8',this,'A')"><span class="letter">D</span>上下文和对话质量无关，只是摆设</button>
+      </div>
+      <div class="quiz-fb" id="q8fb"></div>
+    </div>
+    <details>
+      <summary><span class="tag">进阶</span> 对话太长了怎么办：Harness 内部的"压缩术"</summary>
+      <div class="details-body">
+        <p>如果对话真的长到快撑满窗口，Harness 不会直接"翻车"——它有一套 <strong>上下文压缩（Compaction）</strong>机制：把较早的内容交给模型，压缩成一段摘要，然后用摘要替换掉原始长文，腾出空间继续对话。</p>
+        <p>代价是什么？<strong>压缩会丢细节</strong>。摘要保留"大意"，但具体的数字、措辞、小前提可能蒸发。所以你观察到的"聊到后面 AI 记不清细节"，很多时候不是它笨，是压缩把细节压没了。</p>
+        <p>实践启示：</p>
+        <ul>
+          <li>需要精确保留的内容（数字、结论、约定），<strong>主动写进文件</strong>，别赌压缩不会丢。</li>
+          <li>发现它开始"答非所问"，多半是窗口太满——开新会话 + 让它读文件，比硬撑更有效。</li>
+        </ul>
+      </div>
+    </details>
+  </div>
+</section>
+
+<!-- 1.9 -->
+<section class="section" id="s19">
+  <div class="sec-kicker">1.13 · 概念</div>
+  <h2 class="sec-title">目标系统：给 AI 装上意志力</h2>
+  <div class="prose">
+    <p>有了手、有了脚，还差一样东西：<strong>意志力</strong>。</p>
+    <p>普通对话模式下，AI 回答完一轮就停下来，等你的下一句话。但很多真任务不是一轮能完成的——写一个项目要几十轮，做一次调研要十几轮。如果每轮都要你说"继续"，这不是工具，这是折磨。</p>
+    <p>Harness 的目标系统（Goal）解决这个问题：你给出一个<strong>目标</strong>（Objective），Agent 会一轮接一轮自动推进，直到完成、暂停、或确认阻塞。它的状态很简单：<strong>创建 → 活跃执行（自动推进）→ 可暂停/修改 → 最终完成或阻塞</strong>。</p>
+    <p>这背后是一种管理思想：你不会跟员工说"每做完一步就回来问我下一步怎么办"，你会说清楚<strong>目标</strong>，让他自己推进，只在关键节点汇报。目标系统就是把这套管理方法内置进了 AI。</p>
+    <div class="quiz" id="q9">
+      <div class="quiz-head"><span class="quiz-tag">练习 1.9</span></div>
+      <div class="quiz-q">目标系统（Goal）解决的最核心问题是？</div>
+      <div class="quiz-opts">
+        <button class="quiz-opt" data-opt="A" onclick="answer('q9',this,'C')"><span class="letter">A</span>让 AI 回答得更准确</button>
+        <button class="quiz-opt" data-opt="B" onclick="answer('q9',this,'C')"><span class="letter">B</span>让 AI 学会多种语言</button>
+        <button class="quiz-opt" data-opt="C" onclick="answer('q9',this,'C')"><span class="letter">C</span>让 AI 跨多轮自动推进任务，不需要用户每轮催促"继续"</button>
+        <button class="quiz-opt" data-opt="D" onclick="answer('q9',this,'C')"><span class="letter">D</span>让 AI 能同时运行多个对话窗口</button>
+      </div>
+      <div class="quiz-fb" id="q9fb"></div>
+    </div>
+    <div class="quiz" id="q42">
+      <div class="quiz-head"><span class="quiz-tag">练习 1.9</span></div>
+      <div class="quiz-q">目标状态机的正确流转顺序是？</div>
+      <div class="quiz-opts">
+        <button class="quiz-opt" data-opt="A" onclick="answer('q42',this,'B')"><span class="letter">A</span>完成 → 创建 → 活跃 → 阻塞</button>
+        <button class="quiz-opt" data-opt="B" onclick="answer('q42',this,'B')"><span class="letter">B</span>创建 → 活跃执行 →（可暂停/修改）→ 完成或阻塞</button>
+        <button class="quiz-opt" data-opt="C" onclick="answer('q42',this,'B')"><span class="letter">C</span>阻塞 → 活跃 → 创建 → 完成</button>
+        <button class="quiz-opt" data-opt="D" onclick="answer('q42',this,'B')"><span class="letter">D</span>活跃 → 创建 → 暂停 → 完成</button>
+      </div>
+      <div class="quiz-fb" id="q42fb"></div>
+    </div>
+  </div>
+</section>
+
+<!-- 1.10 -->
+<section class="section" id="s110">
+  <div class="sec-kicker">1.14 · 安全</div>
+  <h2 class="sec-title">沙箱：让信任成为可能</h2>
+  <div class="prose">
+    <p>把系统拆成插件、把权力交给 AI——你可能会问：<strong>安全怎么办？</strong>这是一个好问题，答案是一个叫<strong>沙箱（Sandbox）</strong>的机制。</p>
+    <p>想象一个操场，四周有围栏。孩子可以在围栏内自由奔跑，但不会跑到马路上去。沙箱就是这套围栏：</p>
+    <ul>
+      <li><strong>默认只读</strong>：Agent 可以自由读取文件来理解情况。</li>
+      <li><strong>受限写入</strong>：只能在你的工作目录内写文件、改文件。</li>
+      <li><strong>越界申请</strong>：需要动工作目录之外的东西时，必须向你申请权限。</li>
+    </ul>
+    <p>这套机制保证：即使 AI 判断失误，它<strong>也无法造成超出边界的破坏</strong>，而且每一步你都看得见。你越信任一个系统，越愿意给它权力；而越敢给权力，它越有用。沙箱的存在，让"放心交权"成为可能——它保护的不是系统，而是<strong>你们之间的信任关系</strong>。</p>
+    <div class="quiz" id="q10">
+      <div class="quiz-head"><span class="quiz-tag">练习 1.10</span></div>
+      <div class="quiz-q">当 Agent 尝试写入工作目录之外的文件而被沙箱拒绝时，正确的理解是？</div>
+      <div class="quiz-opts">
+        <button class="quiz-opt" data-opt="A" onclick="answer('q10',this,'B')"><span class="letter">A</span>系统出 bug 了，需要重启</button>
+        <button class="quiz-opt" data-opt="B" onclick="answer('q10',this,'B')"><span class="letter">B</span>围栏在正常工作，应检查工作目录是否正确，或明确申请更大权限</button>
+        <button class="quiz-opt" data-opt="C" onclick="answer('q10',this,'B')"><span class="letter">C</span>AI 被永久禁止做任何写操作</button>
+        <button class="quiz-opt" data-opt="D" onclick="answer('q10',this,'B')"><span class="letter">D</span>说明 Harness 根本不支持写文件</button>
+      </div>
+      <div class="quiz-fb" id="q10fb"></div>
+    </div>
+  </div>
+</section>
+
+<!-- 1.11 -->
+<section class="section" id="s111">
+  <div class="sec-kicker">1.15 · 概念</div>
+  <h2 class="sec-title">子代理：分身术</h2>
+  <div class="prose">
+    <p>一个人干不完的活怎么办？——招人。Agent 也有这个能力：<strong>子代理（Subagent）</strong>。</p>
+    <p>子代理是 Agent 派出的"分身"：一个全新的 Agent，在自己的上下文里独立完成任务，完成后回来汇报。它的两种形态：</p>
+    <ul>
+      <li><strong>subagent（普通分身）</strong>：一个全新的、独立的员工。它不知道你们之前的对话，只知道自己被交代的任务。适合<strong>独立的子任务</strong>（比如"翻译这份文档""分析这个文件"）。</li>
+      <li><strong>subagent_fork（分支分身）</strong>：继承当前对话背景的分身。它知道你们讨论过什么，适合<strong>需要接续上下文的子任务</strong>（比如"基于刚才的方案继续细化"）。</li>
+    </ul>
+    <p>为什么要分身？因为上下文是有限的（1.8 节）。把 10 个独立任务塞进一个对话，桌子很快就满了；分给 10 个分身，每张桌子都很宽敞，还能并行。</p>
+    <div class="quiz" id="q11">
+      <div class="quiz-head"><span class="quiz-tag">练习 1.11</span></div>
+      <div class="quiz-q">你正在和 AI 讨论一个方案，现在想让它"基于刚才的讨论，把实现细节写出来"。最合适的方式是？</div>
+      <div class="quiz-opts">
+        <button class="quiz-opt" data-opt="A" onclick="answer('q11',this,'B')"><span class="letter">A</span>subagent（普通分身）——全新独立，不知道之前的讨论</button>
+        <button class="quiz-opt" data-opt="B" onclick="answer('q11',this,'B')"><span class="letter">B</span>subagent_fork（分支分身）——继承当前对话背景继续深入</button>
+        <button class="quiz-opt" data-opt="C" onclick="answer('q11',this,'B')"><span class="letter">C</span>两个都用，效果一样</button>
+        <button class="quiz-opt" data-opt="D" onclick="answer('q11',this,'B')"><span class="letter">D</span>直接开一个新对话，把讨论内容重讲一遍</button>
+      </div>
+      <div class="quiz-fb" id="q11fb"></div>
+    </div>
+  </div>
+</section>
+
+<!-- 1.12 -->
+<section class="section" id="s112">
+  <div class="sec-kicker">1.16 · 阶段小结</div>
+  <h2 class="sec-title">Part 1 小结：你能向别人讲清楚了吗</h2>
+  <div class="prose">
+    <p>回头看看这一路：你知道了 LLM 是预测机器（1.1）、它有三重限制（1.2）、Agent 靠闭环做事（1.3-1.4）、工具决定能力边界（1.5-1.6）、一切皆插件是组合哲学（1.7）、上下文是有限记忆（1.8）、目标给 AI 意志（1.9）、沙箱建立信任（1.10）、分身扩展规模（1.11）。</p>
+    <p>检验方式很简单：<strong>现在，用大白话向一个朋友解释"Agent 和聊天 AI 的区别"。</strong>如果你能说出"聊天 AI 只能想，Agent 是想了就去做、做完回来看、不行再改"，那你已经完成了这一阶段的认知升级。</p>
+    <div class="quiz" id="q12">
+      <div class="quiz-head"><span class="quiz-tag">Part 1 综合练习</span></div>
+      <div class="quiz-q">有人对你说："我想让 AI 帮我整理项目文件，但普通聊天 AI 做不到，所以我需要一个 Agent 框架。" 你认为他说得对吗？</div>
+      <div class="quiz-opts">
+        <button class="quiz-opt" data-opt="A" onclick="answer('q12',this,'A')"><span class="letter">A</span>对——普通聊天 AI 没有工具和行动能力，而 Agent 框架能读文件、改文件、自动推进</button>
+        <button class="quiz-opt" data-opt="B" onclick="answer('q12',this,'A')"><span class="letter">B</span>不对——所有 AI 本质上都一样，换个名字而已</button>
+        <button class="quiz-opt" data-opt="C" onclick="answer('q12',this,'A')"><span class="letter">C</span>对，但只有程序员才用得起 Agent 框架</button>
+        <button class="quiz-opt" data-opt="D" onclick="answer('q12',this,'A')"><span class="letter">D</span>不对——聊天 AI 其实早就能直接操作电脑文件</button>
+      </div>
+      <div class="quiz-fb" id="q12fb"></div>
+    </div>
+    <div class="mastery-line"><span class="ml-label">本部分掌握度</span><div class="ml-bar"><div class="ml-fill" id="ml-part1"></div></div><span id="m-part1">0/19</span></div>
+    <div class="ach-wall" id="achWall1">
+      <div class="ach" id="ach-part1" data-ach="part1"><span class="icon">Ⅰ</span><div class="name">认知奠基者</div><div class="desc">完成 Part 1 · 了解</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== PART 2 使用 ==================== -->
+<div class="part-divider" id="part2">
+  <div class="part-label">Part 2 · 使用（1→10）</div>
+  <div class="part-title">像管理者一样驾驭 AI</div>
+  <div class="part-desc">从第一次启动到熟练指挥。十节课程，让你真正上手——不是"会用"，而是"会管理"。</div>
+</div>
+
+<!-- 2.1 -->
+<section class="section" id="s21">
+  <div class="sec-kicker">2.1 · 准备</div>
+  <h2 class="sec-title">动手前，认识三个"基础设施"</h2>
+  <div class="prose">
+    <p>启动 Harness 之前，先花三分钟认识三个词。它们不是高科技，是你在手机时代早就熟悉的东西：</p>
+    <ul>
+      <li><strong>终端（Terminal / PowerShell）</strong>——一个用文字命令操控电脑的窗口。图形界面是"点按钮"，终端是"发指令"。Windows 按 <code>Win+R</code> 输入 <code>powershell</code> 回车即可打开；macOS 打开"启动台"搜"终端"。</li>
+      <li><strong>Node.js</strong>——一个让程序在电脑上运行的环境。Harness 跑在它上面，就像 App 跑在手机系统上。</li>
+      <li><strong>npm</strong>——Node.js 的"应用商店"，用来下载和安装程序。先装 Node.js 才能用 npm 装 Harness，就像先有手机系统才能装 App。</li>
+    </ul>
+    <p>安装 Node.js：打开 <code>nodejs.org</code>，下载 LTS（长期支持）版本，一路"下一步"装完。装好后在终端里验证：</p>
+    <div class="prompt-card">
+      <div class="prompt-head"><span class="prompt-title">验证 Node.js 是否装好</span><button class="copy-btn" onclick="copyPrompt(this)">复制</button></div>
+      <div class="prompt-body"><div class="prompt-text">node --version</div></div>
+    </div>
+    <p>能看到类似 <code>v20.x.x</code> 的版本号，就说明装好了。</p>
+    <div class="quiz" id="q13">
+      <div class="quiz-head"><span class="quiz-tag">练习 2.1</span></div>
+      <div class="quiz-q">下面哪句话对"终端"的描述最准确？</div>
+      <div class="quiz-opts">
+        <button class="quiz-opt" data-opt="A" onclick="answer('q13',this,'B')"><span class="letter">A</span>终端是浏览器里的一个网页</button>
+        <button class="quiz-opt" data-opt="B" onclick="answer('q13',this,'B')"><span class="letter">B</span>终端是一个用文字命令操控电脑的窗口，Windows 的 PowerShell 就是其中一种</button>
+        <button class="quiz-opt" data-opt="C" onclick="answer('q13',this,'B')"><span class="letter">C</span>终端只有程序员才能用，普通人用不了</button>
+        <button class="quiz-opt" data-opt="D" onclick="answer('q13',this,'B')"><span class="letter">D</span>终端 = 安装 Node.js 时自带的卸载工具</button>
+      </div>
+      <div class="quiz-fb" id="q13fb"></div>
+    </div>
+  </div>
+</section>
+
+<!-- 2.2 -->
+<section class="section" id="s22">
+  <div class="sec-kicker">2.2 · 操作</div>
+  <h2 class="sec-title">三步启动 Harness</h2>
+  <div class="prose">
+    <p>三条命令，一次见面。先解释每条命令在做什么，再动手：</p>
+    <ol class="steps">
+      <li><strong>安装 Harness</strong>。在终端里运行下面命令。<code>-g</code> 表示"全局安装"（在任何目录都能用）：</li>
+    </ol>
+    <div class="prompt-card">
+      <div class="prompt-head"><span class="prompt-title">安装 DeepSeek Harness</span><button class="copy-btn" onclick="copyPrompt(this)">复制</button></div>
+      <div class="prompt-body"><div class="prompt-text">npm install -g @deepseek-ai/dsh</div></div>
+    </div>
+    <ol class="steps" start="2">
+      <li><strong>配置 API Key</strong>。先去 <code>platform.deepseek.com</code> 注册并创建一个 API Key（一把证明你有权调用 AI 服务的"钥匙"），然后运行（把"你的密钥"换成真实的 key）：</li>
+    </ol>
+    <div class="prompt-card">
+      <div class="prompt-head"><span class="prompt-title">配置密钥（Windows）</span><button class="copy-btn" onclick="copyPrompt(this)">复制</button></div>
+      <div class="prompt-body"><div class="prompt-text">setx DSH_API_KEY "你的密钥"</div></div>
+    </div>
+    <p style="font-size:0.88rem;color:var(--text-muted);">⚠️ 设置后<strong>关闭并重开终端</strong>，让设置生效。</p>
+    <ol class="steps" start="3">
+      <li><strong>启动 Web 界面</strong>。先 <code>cd</code> 到你打算工作的项目文件夹，再运行：</li>
+    </ol>
+    <div class="prompt-card">
+      <div class="prompt-head"><span class="prompt-title">启动 Web 界面</span><button class="copy-btn" onclick="copyPrompt(this)">复制</button></div>
+      <div class="prompt-body"><div class="prompt-text">dsh web</div></div>
+    </div>
+    <p>看到 <code>Server running at http://127.0.0.1:3080</code>，用浏览器打开这个地址——你们见面了。</p>
+    <div class="insight">
+      <div class="t">关键细节：工作目录</div>
+      <div class="b">你在哪个文件夹启动 <code>dsh web</code>，那个文件夹就是 AI 的"工作区"——它默认只能在这里写文件。所以<strong>先 cd 到真正的项目文件夹，再启动</strong>。很多人第一次遇到"权限被拒"，根源就是启动时所在目录不对。</div>
+    </div>
+    <div class="quiz" id="q14">
+      <div class="quiz-head"><span class="quiz-tag">练习 2.2</span></div>
+      <div class="quiz-q">关于"工作目录"的说法，正确的是？</div>
+      <div class="quiz-opts">
+        <button class="quiz-opt" data-opt="A" onclick="answer('q14',this,'D')"><span class="letter">A</span>工作目录是 AI 随便选的，和用户无关</button>
+        <button class="quiz-opt" data-opt="B" onclick="answer('q14',this,'D')"><span class="letter">B</span>工作目录只影响 AI 的读取，不影响写入</button>
+        <button class="quiz-opt" data-opt="C" onclick="answer('q14',this,'D')"><span class="letter">C</span>工作目录必须在系统盘根目录</button>
+        <button class="quiz-opt" data-opt="D" onclick="answer('q14',this,'D')"><span class="letter">D</span>你在哪个文件夹启动 dsh web，哪个文件夹就是工作区，AI 默认只能在那里写文件</button>
+      </div>
+      <div class="quiz-fb" id="q14fb"></div>
+    </div>
+    <div class="quiz" id="q43">
+      <div class="quiz-head"><span class="quiz-tag">练习 2.2</span></div>
+      <div class="quiz-q">启动前执行 <code>setx DSH_API_KEY "你的密钥"</code> 这一步的目的是？</div>
+      <div class="quiz-opts">
+        <button class="quiz-opt" data-opt="A" onclick="answer('q43',this,'C')"><span class="letter">A</span>给电脑安装杀毒软件</button>
+        <button class="quiz-opt" data-opt="B" onclick="answer('q43',this,'C')"><span class="letter">B</span>把 Harness 的图标放到桌面</button>
+        <button class="quiz-opt" data-opt="C" onclick="answer('q43',this,'C')"><span class="letter">C</span>把"钥匙"（API Key）存入环境变量，让 Harness 启动时能用它调用 AI 服务</button>
+        <button class="quiz-opt" data-opt="D" onclick="answer('q43',this,'C')"><span class="letter">D</span>注册 DeepSeek 账号</button>
+      </div>
+      <div class="quiz-fb" id="q43fb"></div>
+    </div>
+    <details>
+      <summary><span class="tag">进阶</span> 模型选型：什么时候该换模型</summary>
+      <div class="details-body">
+        <p>Harness 背后不是"一个 AI"，而是一组可选的模型——它们各有性格：</p>
+        <ul>
+          <li><strong>快模型（如 deepseek-v4-flash）</strong>：响应快、成本低，适合日常问答、简单任务、大量琐碎操作。</li>
+          <li><strong>强模型（如 deepseek-v4-pro）</strong>：推理更深、更擅长复杂分析和长任务，但更慢、更贵。</li>
+        </ul>
+        <p>什么时候换？一条实用经验：<strong>任务越复杂、越需要深度推理，越值得用强模型</strong>——比如架构设计、复杂代码审查、长文档分析。反过来，翻译、整理、简单检索，快模型完全够用，还省钱省时间。</p>
+        <p>刚开始用，别纠结——先用默认配置，等你真的撞上"它想不明白"的时刻，再换更强的模型试一次。这个"撞墙再升级"的策略，比一开始就盯着参数选模型高效得多。</p>
+      </div>
+    </details>
+  </div>
+</section>
+
+<!-- 2.3 -->
+<section class="section" id="s23">
+  <div class="sec-kicker">2.3 · 界面</div>
+  <h2 class="sec-title">认识界面：四个区域，各司其职</h2>
+  <div class="prose">
+    <p>打开的 Harness 界面，看起来像个聊天软件，但多了一些东西。记住四个区域：</p>
+    <ul>
+      <li><strong>对话区</strong>——你和 AI 的对话主体。它的回复、它说的话都在这里。</li>
+      <li><strong>工具调用面板</strong>——AI 每次调用工具（读文件、跑命令等）都会在这里出现一个可展开的卡片：用了什么工具、传了什么参数、返回了什么结果。这是它的"操作日志"，也是你监督它的窗口（2.8 节详谈）。</li>
+      <li><strong>输入框</strong>——你的指挥中心。支持文字、粘贴代码、拖入文件。</li>
+      <li><strong>会话列表</strong>——历史对话记录，可新建会话、回到旧对话。</li>
+    </ul>
+    <p>请特别留意"工具调用面板"：<strong>它是你和聊天 AI 最大的视觉区别</strong>。普通聊天 AI 只给你一段话；这里，你能亲眼看见 AI 一步一步做了什么。</p>
+    <div class="quiz" id="q15">
+      <div class="quiz-head"><span class="quiz-tag">练习 2.3</span></div>
+      <div class="quiz-q">界面上的"工具调用面板"有什么用？</div>
+      <div class="quiz-opts">
+        <button class="quiz-opt" data-opt="A" onclick="answer('q15',this,'B')"><span class="letter">A</span>用来手动执行终端命令的</button>
+        <button class="quiz-opt" data-opt="B" onclick="answer('q15',this,'B')"><span class="letter">B</span>展示 AI 每次调用工具的日志（工具名、参数、结果），供你监督过程</button>
+        <button class="quiz-opt" data-opt="C" onclick="answer('q15',this,'B')"><span class="letter">C</span>显示 AI 的剩余算力额度</button>
+        <button class="quiz-opt" data-opt="D" onclick="answer('q15',this,'B')"><span class="letter">D</span>广告区域，可以忽略</button>
+      </div>
+      <div class="quiz-fb" id="q15fb"></div>
+    </div>
+  </div>
+</section>
+
+<!-- 2.4 -->
+<section class="section" id="s24">
+  <div class="sec-kicker">2.4 · 第一次任务</div>
+  <h2 class="sec-title">你的第一个真实任务</h2>
+  <div class="prose">
+    <p>第一次体验 Harness 最经典的方式：让它分析一个文件夹。选一个有权限的文件夹（比如你启动时的项目文件夹），然后发这句话：</p>
+    <div class="prompt-card">
+      <div class="prompt-head"><span class="prompt-title">第一个任务</span><button class="copy-btn" onclick="copyPrompt(this)">复制</button></div>
+      <div class="prompt-body"><div class="prompt-text">请分析当前工作目录的结构，告诉我这个项目大概是做什么的、用了哪些技术。不用修改任何文件。</div></div>
+    </div>
+    <p>然后，请<strong>忍住别打断</strong>，观察整个过程：它会先思考 → 调用 <code>glob</code> 列出文件 → 观察结果 → 再思考 → 调用 <code>read</code> 读关键文件 → 再观察……最后给你一份报告。</p>
+    <p>这就是 1.3 节那个闭环，第一次在你眼前活起来。这一轮体验过后，你对"AI 能动手做事"不再只是概念，而是亲眼所见。</p>
+
+    <h4>生活版：它不只是"程序员工具"</h4>
+    <p>别以为这些能力只属于技术场景。同一个闭环，用在生活里一样震撼。假设你有个塞满五年照片的文件夹：</p>
+    <div class="prompt-card">
+      <div class="prompt-head"><span class="prompt-title">生活案例：整理家庭照片</span><button class="copy-btn" onclick="copyPrompt(this)">复制</button></div>
+      <div class="prompt-body"><div class="prompt-text">帮我整理 ./照片 文件夹：先浏览所有照片，按"年份 + 事件"（如 2023-暑假旅行、2022-春节）归类到子文件夹。如果文件名里有日期信息就用它，没有就根据内容判断大致时间。归类前先给我一份分类方案让我确认，不要直接移动。</div></div>
+    </div>
+    <p>注意这条指令的巧妙：它给了目标（按年份+事件归类）、给了方法（先看文件名日期再判断内容）、给了安全阀（先出方案让我确认、不要直接移动）。这正是一个"管理者"该有的指令——而 AI 会先<strong>探索</strong>（看文件名、看内容）、再<strong>汇报方案</strong>、等你确认后才<strong>执行</strong>。同一套闭环，从"分析代码"到"整理照片"，无缝迁移。</p>
+    <div class="quiz" id="q16">
+      <div class="quiz-head"><span class="quiz-tag">练习 2.4</span></div>
+      <div class="quiz-q">第一次让 AI 分析项目时，最合理的期待是？</div>
+      <div class="quiz-opts">
+        <button class="quiz-opt" data-opt="A" onclick="answer('q16',this,'C')"><span class="letter">A</span>它一秒给出完美答案，不需要任何过程</button>
+        <button class="quiz-opt" data-opt="B" onclick="answer('q16',this,'C')"><span class="letter">B</span>它会直接改我的文件</button>
+        <button class="quiz-opt" data-opt="C" onclick="answer('q16',this,'C')"><span class="letter">C</span>它会经历多轮"思考→调用工具→观察"的循环，最后给出报告</button>
+        <button class="quiz-opt" data-opt="D" onclick="answer('q16',this,'C')"><span class="letter">D</span>它需要我提供每个工具的详细说明</button>
+      </div>
+      <div class="quiz-fb" id="q16fb"></div>
+    </div>
+  </div>
+</section>
+
+<!-- 2.5 -->
+<section class="section" id="s25">
+  <div class="sec-kicker">2.5 · 沟通</div>
+  <h2 class="sec-title">提示词不是咒语，是沟通（一）：目标</h2>
+  <div class="prose">
+    <p>网上流传各种"神级提示词模板"，好像背下来就能让 AI 变强。这既对也不对。对的部分：好的表述确实大幅影响结果。不对的部分：<strong>没有模板能替代沟通能力</strong>。</p>
+    <p>想清楚一件事：你在跟一个聪明但"没有常识、没有记忆、过于字面"的新员工沟通。它不会脑补你的隐含意图。所以，好指令 = 把"你脑子里的完整需求"翻译成"它需要的完整信息"。</p>
+    <p>任何高质量指令都可以拆成三块，第一块是<strong>目标</strong>：</p>
+    <div class="insight">
+      <div class="t">三要素之一：目标（你要什么结果）</div>
+      <div class="b">"帮我看看这个项目"——目标模糊，它会无所适从。<br>"分析当前项目结构，找出最值得重构的三个文件，各给两条重构建议，输出成报告"——目标清晰，它知道终点在哪。</div>
+    </div>
+    <p>判断目标是否清晰的标准：<strong>换个不聪明的实习生来做，能做出你要的东西吗？</strong>如果不能，说明你的目标还不够具体。</p>
+
+    <div class="insight" style="background:var(--white);">
+      <div class="t">错误示范：模糊目标的代价</div>
+      <div class="b">
+        <p style="margin-bottom:10px;">❌ <strong>你这么说</strong>："帮我看看这个项目。"</p>
+        <p style="margin-bottom:10px;">AI 大概率会回："好的，这是一个项目，包含若干文件……"——然后停下来等你指示。它不知道你要"看什么"（结构？代码质量？安全性？），只好给一个最通用的回答，而你想要的深度分析完全没出来。<strong>你以为省了打字，其实浪费了一轮对话。</strong></p>
+        <p>✅ <strong>改成这样</strong>："分析这个项目的代码质量：找出最值得重构的三个文件，每个给两条具体建议，写入 report.md。"——它有终点、有产出、有落点，一轮就能给你真正有用的东西。</p>
+      </div>
+    </div>
+    <div class="quiz" id="q17">
+      <div class="quiz-head"><span class="quiz-tag">练习 2.5</span></div>
+      <div class="quiz-q">下面哪条指令的"目标"最清晰？</div>
+      <div class="quiz-opts">
+        <button class="quiz-opt" data-opt="A" onclick="answer('q17',this,'D')"><span class="letter">A</span>帮我处理一下这个项目</button>
+        <button class="quiz-opt" data-opt="B" onclick="answer('q17',this,'D')"><span class="letter">B</span>这个项目怎么样？</button>
+        <button class="quiz-opt" data-opt="C" onclick="answer('q17',this,'D')"><span class="letter">C</span>随便看看，觉得哪里不好就说</button>
+        <button class="quiz-opt" data-opt="D" onclick="answer('q17',this,'D')"><span class="letter">D</span>分析项目结构，找出最值得重构的三个文件，各给出两条具体建议，写入 report.md</button>
+      </div>
+      <div class="quiz-fb" id="q17fb"></div>
+    </div>
+    <div class="quiz" id="q44">
+      <div class="quiz-head"><span class="quiz-tag">练习 2.5</span></div>
+      <div class="quiz-q">指令中"这份报告是给不懂技术的老板看的"属于三要素中的哪一类？</div>
+      <div class="quiz-opts">
+        <button class="quiz-opt" data-opt="A" onclick="answer('q44',this,'B')"><span class="letter">A</span>目标</button>
+        <button class="quiz-opt" data-opt="B" onclick="answer('q44',this,'B')"><span class="letter">B</span>背景——它需要知道的、影响写法的信息</button>
+        <button class="quiz-opt" data-opt="C" onclick="answer('q44',this,'B')"><span class="letter">C</span>约束</button>
+        <button class="quiz-opt" data-opt="D" onclick="answer('q44',this,'B')"><span class="letter">D</span>以上都不属于</button>
+      </div>
+      <div class="quiz-fb" id="q44fb"></div>
+    </div>
+  </div>
+</section>
+
+<!-- 2.6 -->
+<section class="section" id="s26">
+  <div class="sec-kicker">2.6 · 沟通</div>
+  <h2 class="sec-title">提示词不是咒语，是沟通（二）：背景与约束</h2>
+  <div class="prose">
+    <p>目标告诉 AI "要什么"，但还缺两块：<strong>背景</strong>（它需要知道什么）和<strong>约束</strong>（边界与禁忌）。</p>
+    <ul>
+      <li><strong>背景</strong>：AI 不知道你的读者是谁、这个项目给谁用、之前发生过什么。你不说，它只能猜，而它猜的往往不是你想要的。例如："这份报告是给不懂技术的老板看的"——这一句背景，会完全改变它的写法。</li>
+      <li><strong>约束</strong>：明确"不要做什么"和"必须满足什么"。例如："不要修改任何文件""500 字以内""别动 src 目录"。约束是安全网，也是质量线。</li>
+    </ul>
+    <div class="prompt-card">
+      <div class="prompt-head"><span class="prompt-title">三要素齐备的完整指令</span><button class="copy-btn" onclick="copyPrompt(this)">复制</button></div>
+      <div class="prompt-body"><div class="prompt-text">【目标】分析当前项目的代码结构，找出最需要重构的三个文件，给出重构建议。
+【背景】这是给新手学习的 Python 小项目，代码量不大但命名混乱；你的分析要写成给初学者看的说明。
+【约束】不要修改任何文件，只输出分析报告；建议要具体到函数名；500 字以内。</div></div>
+    </div>
+
+    <div class="insight" style="background:var(--white);">
+      <div class="t">错误示范：漏掉约束的代价</div>
+      <div class="b">
+        <p style="margin-bottom:10px;">❌ <strong>你这么说</strong>："分析一下这个项目，把问题都改了吧。"</p>
+        <p style="margin-bottom:10px;">AI 会真的去<strong>改文件</strong>——因为它理解成"分析+修复"。等你发现时，它已经动了一堆你不想动的东西。<strong>你的默认假设"我只是让它看看"并没有传给 AI</strong>，它只按字面执行。</p>
+        <p>✅ <strong>加上约束</strong>："分析项目问题，列出清单。但<strong>不要修改任何文件</strong>，只输出报告。"——一句话，把"看"和"动"的边界划清楚。</p>
+      </div>
+    </div>
+    <div class="quiz" id="q18">
+      <div class="quiz-head"><span class="quiz-tag">练习 2.6</span></div>
+      <div class="quiz-q">指令里"不要修改任何文件，500 字以内"属于三要素中的哪一类？</div>
+      <div class="quiz-opts">
+        <button class="quiz-opt" data-opt="A" onclick="answer('q18',this,'C')"><span class="letter">A</span>目标</button>
+        <button class="quiz-opt" data-opt="B" onclick="answer('q18',this,'C')"><span class="letter">B</span>背景</button>
+        <button class="quiz-opt" data-opt="C" onclick="answer('q18',this,'C')"><span class="letter">C</span>约束</button>
+        <button class="quiz-opt" data-opt="D" onclick="answer('q18',this,'C')"><span class="letter">D</span>以上都不是</button>
+      </div>
+      <div class="quiz-fb" id="q18fb"></div>
+    </div>
+  </div>
+</section>
+
+<!-- 2.7 -->
+<section class="section" id="s27">
+  <div class="sec-kicker">2.7 · 记忆管理</div>
+  <h2 class="sec-title">让 AI 记住：上下文管理的实战</h2>
+  <div class="prose">
+    <p>1.8 节说过，对话会过期，文件不会。这一节把它变成日常动作。三条实用技巧：</p>
+    <ol class="steps">
+      <li><strong>关键信息落盘</strong>：让 AI 把重要结论写进 <code>notes.md</code>。下次开新会话，一句"先读 notes.md 再继续"就全部恢复——比翻旧对话可靠得多。</li>
+      <li><strong>长任务用目标</strong>：需要很多轮的复杂任务，用目标系统（2.9 节）而不是一次性对话。目标状态独立于对话存在，中途断了也能续。</li>
+      <li><strong>独立任务用分身</strong>：几个互不相关的子任务，分别交给子代理做。每个子代理有自己的"小桌子"，互不挤占，最后汇总。</li>
+    </ol>
+    <div class="insight">
+      <div class="t">一句话总结</div>
+      <div class="b">把 AI 当员工而不是聊天对象：重要的东西不要指望它"记住"，而要让它"写下来"。文件系统才是它的长期记忆，对话上下文只是它此刻的桌面。</div>
+    </div>
+    <div class="quiz" id="q19">
+      <div class="quiz-head"><span class="quiz-tag">练习 2.7</span></div>
+      <div class="quiz-q">你要让 AI 做一个跨多天的大型调研，最合理的记忆策略是？</div>
+      <div class="quiz-opts">
+        <button class="quiz-opt" data-opt="A" onclick="answer('q19',this,'B')"><span class="letter">A</span>开一个对话，一直不关，把全部内容堆在里面</button>
+        <button class="quiz-opt" data-opt="B" onclick="answer('q19',this,'B')"><span class="letter">B</span>让 AI 把阶段性结论写进文件，每天新开会话时"先读文件再继续"</button>
+        <button class="quiz-opt" data-opt="C" onclick="answer('q19',this,'B')"><span class="letter">C</span>每次重开对话时，让 AI 把之前所有内容复述一遍</button>
+        <button class="quiz-opt" data-opt="D" onclick="answer('q19',this,'B')"><span class="letter">D</span>靠 AI 的"记忆"，它自然会记住</button>
+      </div>
+      <div class="quiz-fb" id="q19fb"></div>
+    </div>
+  </div>
+</section>
+
+<!-- 2.8 -->
+<section class="section" id="s28">
+  <div class="sec-kicker">2.8 · 监督</div>
+  <h2 class="sec-title">看着它做事：何时介入，何时放手</h2>
+  <div class="prose">
+    <p>第一次用 Harness 的人，习惯像用聊天软件一样：发消息，等回复。但你会很快发现，<strong>它不是一次性给你答案，而是一步步动手做</strong>——而你要学会的，是怎么判断"该不该管"。</p>
+    <table class="compare-table">
+      <thead><tr><th>情况</th><th>建议</th></tr></thead>
+      <tbody>
+        <tr><td>它在多轮行动，看起来"想很久"</td><td><strong>放手</strong>。这是闭环在正常运转，别打断。</td></tr>
+        <tr><td>它第一步就用错了工具</td><td><strong>介入</strong>。及时说"方向不对，应该先做 X"。</td></tr>
+        <tr><td>它要做有副作用的操作（改文件、删东西）</td><td><strong>关注</strong>。确认每次改动符合预期。</td></tr>
+        <tr><td>超过几分钟没动静</td><td>发一句"汇报当前进度"。</td></tr>
+      </tbody>
+    </table>
+    <div class="insight">
+      <div class="t">核心认知</div>
+      <div class="b">优秀的管理者不替员工做事，但知道每个阶段该做什么、做得对不对。对 AI 也一样：<strong>看得懂过程、判断得了方向、在关键点纠偏</strong>。你不需要懂技术，只需要懂逻辑。</div>
+    </div>
+    <div class="quiz" id="q20">
+      <div class="quiz-head"><span class="quiz-tag">练习 2.8</span></div>
+      <div class="quiz-q">AI 正在连续调用工具执行任务（看起来"想很久"），此时你应该？</div>
+      <div class="quiz-opts">
+        <button class="quiz-opt" data-opt="A" onclick="answer('q20',this,'B')"><span class="letter">A</span>立刻打断，让它快点</button>
+        <button class="quiz-opt" data-opt="B" onclick="answer('q20',this,'B')"><span class="letter">B</span>放手观察——这是闭环在正常运转；若很久没动静再让它汇报进度</button>
+        <button class="quiz-opt" data-opt="C" onclick="answer('q20',this,'B')"><span class="letter">C</span>关掉页面重开，清除"卡顿"</button>
+        <button class="quiz-opt" data-opt="D" onclick="answer('q20',this,'B')"><span class="letter">D</span>替它把工具调用全部手动执行一遍</button>
+      </div>
+      <div class="quiz-fb" id="q20fb"></div>
+    </div>
+  </div>
+</section>
+
+<!-- 2.9 -->
+<section class="section" id="s29">
+  <div class="sec-kicker">2.9 · 目标</div>
+  <h2 class="sec-title">把任务升格为目标</h2>
+  <div class="prose">
+    <p>1.9 节讲了目标系统的机制，这一节把它变成你的日常技能——<strong>怎么写一个好目标</strong>。</p>
+    <p>区别先看两张面孔：</p>
+    <ul>
+      <li><strong>任务式</strong>："翻译这一句""看看这个文件"——做完一轮就停，你得像复读机一样不断说"继续"。</li>
+      <li><strong>目标式</strong>："翻译整个项目，按原目录结构保存，完成后汇报"——自动推进到完成，你只需要等结果。</li>
+    </ul>
+    <p>一个好目标的四个要素：</p>
+    <ol class="steps">
+      <li><strong>终点明确</strong>：完成的标志是什么？"翻译完所有文档"比"处理一下文档"好。</li>
+      <li><strong>路径自定</strong>：让它自己规划怎么完成，你只管验收。</li>
+      <li><strong>验收标准</strong>：怎么算合格？"按原目录结构保存，保留格式"。</li>
+      <li><strong>汇报方式</strong>：完成后给我什么？"输出清单，标注异常文件"。</li>
+    </ol>
+    <div class="prompt-card">
+      <div class="prompt-head"><span class="prompt-title">任务 → 目标的改写示范</span><button class="copy-btn" onclick="copyPrompt(this)">复制</button></div>
+      <div class="prompt-body"><div class="prompt-text">【目标】把 ./docs 下所有 .md 文件翻译成英文，按原目录结构保存为同名 .en.md 文件。
+【约束】不要改动原文；专业术语保留原文并附注；完成后列出所有文件清单，标注任何失败项。</div></div>
+    </div>
+    <div class="quiz" id="q21">
+      <div class="quiz-head"><span class="quiz-tag">练习 2.9</span></div>
+      <div class="quiz-q">下面哪一条最符合"好目标"的标准？</div>
+      <div class="quiz-opts">
+        <button class="quiz-opt" data-opt="A" onclick="answer('q21',this,'D')"><span class="letter">A</span>处理一下这些文档</button>
+        <button class="quiz-opt" data-opt="B" onclick="answer('q21',this,'D')"><span class="letter">B</span>把文档弄好一点</button>
+        <button class="quiz-opt" data-opt="C" onclick="answer('q21',this,'D')"><span class="letter">C</span>翻译这些文档，翻译完告诉我</button>
+        <button class="quiz-opt" data-opt="D" onclick="answer('q21',this,'D')"><span class="letter">D</span>把 ./docs 下所有 .md 翻译成英文，按原目录结构保存为 .en.md，完成后列出清单并标注失败项</button>
+      </div>
+      <div class="quiz-fb" id="q21fb"></div>
+    </div>
+    <div class="quiz" id="q45">
+      <div class="quiz-head"><span class="quiz-tag">练习 2.9</span></div>
+      <div class="quiz-q">好目标四要素中，"完成后列出文件清单并标注失败项"属于哪一项？</div>
+      <div class="quiz-opts">
+        <button class="quiz-opt" data-opt="A" onclick="answer('q45',this,'D')"><span class="letter">A</span>终点明确</button>
+        <button class="quiz-opt" data-opt="B" onclick="answer('q45',this,'D')"><span class="letter">B</span>路径自定</button>
+        <button class="quiz-opt" data-opt="C" onclick="answer('q45',this,'D')"><span class="letter">C</span>验收标准</button>
+        <button class="quiz-opt" data-opt="D" onclick="answer('q45',this,'D')"><span class="letter">D</span>汇报方式——明确完成后给我什么</button>
+      </div>
+      <div class="quiz-fb" id="q45fb"></div>
+    </div>
+  </div>
+</section>
+
+<!-- 2.10 -->
+<section class="section" id="s210">
+  <div class="sec-kicker">2.10 · 方法论</div>
+  <h2 class="sec-title">操作体系：五种模式应对一切任务</h2>
+  <div class="prose">
+    <p>到这里，你已经掌握了所有零件：闭环、工具、记忆、目标、监控。这一节把它们组装成一套<strong>可复用的操作体系</strong>——任何任务进来，都走这五个模式：</p>
+    <ol class="steps">
+      <li><strong>探索</strong>：先看清楚再动手。让 AI 读文件、列结构、搜相关，输出"我看到了什么、我打算怎么做"。只有读操作，安全且便宜，永远值得先做。</li>
+      <li><strong>执行</strong>：在探索结论上，给出明确目标（2.9 节四要素），让它写文件、改代码、跑命令。</li>
+      <li><strong>验证</strong>：别信，要验。让 AI 自己运行、检查、对比预期。"验证一下你写的代码能不能跑"。</li>
+      <li><strong>交付</strong>：明确产出形式——文档、清单、报告、目录结构。交付不是"做完"，是"整理好并汇报"。</li>
+      <li><strong>复盘</strong>：把经验沉淀下来。让 AI 把这次任务的要点、坑、可复用指令写进项目笔记。下次做类似任务直接引用——你的"个人知识资产"在增长。</li>
+    </ol>
+    <div class="insight">
+      <div class="t">核心认知：方法 > 技巧</div>
+      <div class="b">大多数人学 AI 使用，收集一堆提示词模板——那是"技巧"。这套五模式是"方法"：它告诉你每个阶段<strong>该让 AI 处于什么模式</strong>。技巧会过时，方法不会。</div>
+    </div>
+    <div class="quiz" id="q22">
+      <div class="quiz-head"><span class="quiz-tag">练习 2.10</span></div>
+      <div class="quiz-q">拿到一个陌生的复杂项目，按五模式体系，第一步应该让 AI 做什么？</div>
+      <div class="quiz-opts">
+        <button class="quiz-opt" data-opt="A" onclick="answer('q22',this,'A')"><span class="letter">A</span>探索——先读文件、列结构，输出"我看到了什么、打算怎么做"</button>
+        <button class="quiz-opt" data-opt="B" onclick="answer('q22',this,'A')"><span class="letter">B</span>直接执行——马上让它改代码</button>
+        <button class="quiz-opt" data-opt="C" onclick="answer('q22',this,'A')"><span class="letter">C</span>复盘——先总结过去的经验</button>
+        <button class="quiz-opt" data-opt="D" onclick="answer('q22',this,'A')"><span class="letter">D</span>交付——先让它写最终报告</button>
+      </div>
+      <div class="quiz-fb" id="q22fb"></div>
+    </div>
+    <div class="mastery-line"><span class="ml-label">本部分掌握度</span><div class="ml-bar"><div class="ml-fill" id="ml-part2"></div></div><span id="m-part2">0/13</span></div>
+    <div class="ach-wall" id="achWall2">
+      <div class="ach" id="ach-part2" data-ach="part2"><span class="icon">Ⅱ</span><div class="name">驾驭者</div><div class="desc">完成 Part 2 · 使用</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== PART 3 开发 ==================== -->
+<div class="part-divider" id="part3">
+  <div class="part-label">Part 3 · 开发（10→100）</div>
+  <div class="part-title">让 AI 长出新手脚</div>
+  <div class="part-desc">从"用现成的"到"造自己的"。八节课程，打通插件生态：选插件、装插件、造插件、组合插件。</div>
+</div>
+
+<!-- 3.1 -->
+<section class="section" id="s31">
+  <div class="sec-kicker">3.1 · 生态</div>
+  <h2 class="sec-title">插件生态：一次关于"选择权"的思考</h2>
+  <div class="prose">
+    <p>回到 1.7 节的结论：一切皆插件。这一节把它落回现实——<strong>插件生态对使用者意味着什么</strong>。</p>
+    <p>做一个思想实验：两台手机。A 机预装了 1000 个 App，但你不能装新的；B 机只有 20 个 App，但应用商店开放，任何人都能上架。三年后，哪台更有用？</p>
+    <p>答案是 B。因为 A 的 1000 是封顶的，B 的 20 会随着生态扩张成 2 万。这不是比喻——这就是插件生态的逻辑：<strong>系统当下的功能不重要，它"吸收新功能"的能力才重要</strong>。</p>
+    <p>Harness 的插件生态里，你其实有三个角色可以扮演：</p>
+    <ul>
+      <li><strong>使用者</strong>：安装别人造的插件解决自己的问题。门槛最低，收益立现。</li>
+      <li><strong>贡献者</strong>：把自己造的好用的插件分享出去。因为插件可用对话制造（3.5 节），贡献者的门槛也被大幅拉低。</li>
+      <li><strong>组合者</strong>：把多个插件拼成自己的系统。这已经接近"架构师"——Part 4 的主角。</li>
+    </ul>
+    <div class="quiz" id="q23">
+      <div class="quiz-head"><span class="quiz-tag">练习 3.1</span></div>
+      <div class="quiz-q">两台手机：A 预装 1000 个 App 但不能装新的；B 只有 20 个但商店开放。为什么长期看 B 更有用？</div>
+      <div class="quiz-opts">
+        <button class="quiz-opt" data-opt="A" onclick="answer('q23',this,'B')"><span class="letter">A</span>因为 B 预装的 App 质量更高</button>
+        <button class="quiz-opt" data-opt="B" onclick="answer('q23',this,'B')"><span class="letter">B</span>因为开放生态能持续吸收新能力，而封闭系统功能封顶</button>
+        <button class="quiz-opt" data-opt="C" onclick="answer('q23',this,'B')"><span class="letter">C</span>因为 20 个 App 比 1000 个更省电</button>
+        <button class="quiz-opt" data-opt="D" onclick="answer('q23',this,'B')"><span class="letter">D</span>因为 A 机上的 App 都是免费的</button>
+      </div>
+      <div class="quiz-fb" id="q23fb"></div>
+    </div>
+  </div>
+</section>
+
+<!-- 3.2 -->
+<section class="section" id="s32">
+  <div class="sec-kicker">3.2 · 概念</div>
+  <h2 class="sec-title">插件到底是什么：一个"能力包"</h2>
+  <div class="prose">
+    <p>说得具体一点：<strong>插件 = 一个打包好的能力包</strong>。它可能是一个新工具（给 AI 一只手）、一套新技能（教 AI 一种方法），或一项界面增强（换个皮肤）。</p>
+    <table class="compare-table">
+      <thead><tr><th>插件类型</th><th>给 AI 什么</th><th>生活比喻</th></tr></thead>
+      <tbody>
+        <tr><td>工具插件</td><td>新的手脚（新工具可调用）</td><td>买了一把新工具</td></tr>
+        <tr><td>技能插件</td><td>新的知识（特定领域的规范与方法）</td><td>读了一本专业手册</td></tr>
+        <tr><td>界面插件</td><td>新的外观与交互</td><td>换了个主题皮肤</td></tr>
+      </tbody>
+    </table>
+    <p>对你来说，最常接触的是前两种。尤其是"技能插件"——它是零代码自制的好起点：<strong>把一套规则写下来，让 AI 以后都遵守</strong>。比如"我的中文写作规范""我的代码命名规范"。这本质上就是 3.5 节要教你的第一件事。</p>
+    <div class="quiz" id="q24">
+      <div class="quiz-head"><span class="quiz-tag">练习 3.2</span></div>
+      <div class="quiz-q">"技能插件"最贴切的比喻是？</div>
+      <div class="quiz-opts">
+        <button class="quiz-opt" data-opt="A" onclick="answer('q24',this,'C')"><span class="letter">A</span>给 AI 换了一副新眼镜</button>
+        <button class="quiz-opt" data-opt="B" onclick="answer('q24',this,'C')"><span class="letter">B</span>给 AI 装了一个新喇叭</button>
+        <button class="quiz-opt" data-opt="C" onclick="answer('q24',this,'C')"><span class="letter">C</span>给 AI 一本"专业手册"——让它以后按这套规范做事</button>
+        <button class="quiz-opt" data-opt="D" onclick="answer('q24',this,'C')"><span class="letter">D</span>把 AI 的算力翻倍</button>
+      </div>
+      <div class="quiz-fb" id="q24fb"></div>
+    </div>
+    <details>
+      <summary><span class="tag">进阶</span> MCP：插件世界的"统一插头"</summary>
+      <div class="details-body">
+        <p>插件越来越多，但每个 AI 系统都有自己的接口——就像每个国家都有自己的插座。为了不让世界变成"一堆互相不兼容的插头"，业界正在推动一个叫 <strong>MCP（Model Context Protocol，模型上下文协议）</strong> 的标准。</p>
+        <p>一句话理解：<strong>MCP 想给"AI 能力扩展"立一个通用插座标准</strong>——一个为 AI 写的工具，理论上可以同时被 Harness、其他 Agent 框架等任何支持 MCP 的系统即插即用。</p>
+        <p>对你有何意义？</p>
+        <ul>
+          <li><strong>生态在变大</strong>：随着 MCP 普及，可用工具会从"Harness 生态"扩展到"全行业生态"。</li>
+          <li><strong>你现在不用学它</strong>：MCP 是插件世界的"底层标准"，像你不需要懂 USB 协议也能用 U 盘一样。知道它的存在，你就不会惊讶"为什么插件越来越多了"。</li>
+        </ul>
+        <p>记住结论：<strong>插件生态正在经历一次"标准化大潮"</strong>——这会让"给 AI 加能力"这件事，变得越来越像"插一个 U 盘"一样简单。</p>
+      </div>
+    </details>
+  </div>
+</section>
+
+<!-- 3.3 -->
+<section class="section" id="s33">
+  <div class="sec-kicker">3.3 · 选型</div>
+  <h2 class="sec-title">挑选插件：装之前问四个问题</h2>
+  <div class="prose">
+    <p>插件生态繁荣的另一面，是鱼龙混杂。别慌，选型不需要技术背景，只需要一套<strong>常识框架</strong>——装任何插件前，先问自己四个问题：</p>
+    <ol class="steps">
+      <li><strong>我需要它解决什么问题？</strong>从"问题"出发，不从"插件"出发。先定义需求，再找工具。反着来（先看到插件再想用途）是新手最常见的浪费。</li>
+      <li><strong>它真的解决这个问题吗？</strong>读它的介绍、示例、最近更新时间。一年没更新的插件，大概率已和当前版本脱节。</li>
+      <li><strong>我信任它吗？</strong>看维护者、看社区反馈、看它要求的权限。<strong>权限越大越要谨慎</strong>——需要访问你所有文件的插件，比只读文件的插件风险高得多。</li>
+      <li><strong>它和其他插件冲突吗？</strong>装之前可以让 AI 检查："我要装的插件与已装的是否功能重复或冲突"。</li>
+    </ol>
+    <div class="insight">
+      <div class="t">核心认知：选型是"信任决策"</div>
+      <div class="b">装插件不是"下载文件"，是<strong>给一个新部件接入你的系统</strong>——它从此能碰到你的文件、参与你的任务。四问的核心是信任：<strong>需求匹配是效率问题，信任是安全问题</strong>。效率问题可以试错，安全问题不能。</div>
+    </div>
+    <div class="quiz" id="q25">
+      <div class="quiz-head"><span class="quiz-tag">练习 3.3</span></div>
+      <div class="quiz-q">选插件时，下面哪种做法最符合"信任决策"的原则？</div>
+      <div class="quiz-opts">
+        <button class="quiz-opt" data-opt="A" onclick="answer('q25',this,'D')"><span class="letter">A</span>谁下载量高就装谁，从不看权限</button>
+        <button class="quiz-opt" data-opt="B" onclick="answer('q25',this,'D')"><span class="letter">B</span>只要是免费的插件，就放心装</button>
+        <button class="quiz-opt" data-opt="C" onclick="answer('q25',this,'D')"><span class="letter">C</span>把所有能装的插件全装上，以防万一</button>
+        <button class="quiz-opt" data-opt="D" onclick="answer('q25',this,'D')"><span class="letter">D</span>先确认需求匹配，再考察维护情况和所需权限，权限越大的越谨慎</button>
+      </div>
+      <div class="quiz-fb" id="q25fb"></div>
+    </div>
+  </div>
+</section>
+
+<!-- 3.4 -->
+<section class="section" id="s34">
+  <div class="sec-kicker">3.4 · 操作</div>
+  <h2 class="sec-title">安装与管理：三条命令</h2>
+  <div class="prose">
+    <p>安装插件和管理手机 App 一样简单，核心三条命令（在终端里运行）：</p>
+    <div class="prompt-card">
+      <div class="prompt-head"><span class="prompt-title">安装插件</span><button class="copy-btn" onclick="copyPrompt(this)">复制</button></div>
+      <div class="prompt-body"><div class="prompt-text">dsh plugin --profile web add 插件包名</div></div>
+    </div>
+    <div class="prompt-card">
+      <div class="prompt-head"><span class="prompt-title">查看已安装 / 卸载</span><button class="copy-btn" onclick="copyPrompt(this)">复制</button></div>
+      <div class="prompt-body"><div class="prompt-text">dsh plugin --profile web list
+dsh plugin --profile web remove 插件包名</div></div>
+    </div>
+    <p>注意命令里的 <code>--profile web</code>：Profile 是一套"配置方案"（可以理解为不同的工作模式）。你常用的是 <code>web</code>（网页界面模式）。装插件时装对了 Profile，否则会"装上了却不生效"——这是新手高频踩的坑。</p>
+    <div class="quiz" id="q26">
+      <div class="quiz-head"><span class="quiz-tag">练习 3.4</span></div>
+      <div class="quiz-q">你装了插件但界面里没有生效，最可能的原因是？</div>
+      <div class="quiz-opts">
+        <button class="quiz-opt" data-opt="A" onclick="answer('q26',this,'B')"><span class="letter">A</span>插件装错到了别的 Profile，或没重启服务</button>
+        <button class="quiz-opt" data-opt="B" onclick="answer('q26',this,'B')"><span class="letter">B</span>网速太慢，插件还在下载中</button>
+        <button class="quiz-opt" data-opt="C" onclick="answer('q26',this,'B')"><span class="letter">C</span>电脑内存不足</button>
+        <button class="quiz-opt" data-opt="D" onclick="answer('q26',this,'B')"><span class="letter">D</span>插件都是自动生效的，不存在不生效的情况</button>
+      </div>
+      <div class="quiz-fb" id="q26fb"></div>
+    </div>
+    <div class="quiz" id="q46">
+      <div class="quiz-head"><span class="quiz-tag">练习 3.4</span></div>
+      <div class="quiz-q">命令里的 <code>--profile web</code> 是什么意思？</div>
+      <div class="quiz-opts">
+        <button class="quiz-opt" data-opt="A" onclick="answer('q46',this,'B')"><span class="letter">A</span>给 Harness 设置头像</button>
+        <button class="quiz-opt" data-opt="B" onclick="answer('q46',this,'B')"><span class="letter">B</span>指定配置方案——告诉 Harness"把插件装进 web 这个工作模式"</button>
+        <button class="quiz-opt" data-opt="C" onclick="answer('q46',this,'B')"><span class="letter">C</span>开启开发者调试模式</button>
+        <button class="quiz-opt" data-opt="D" onclick="answer('q46',this,'B')"><span class="letter">D</span>升级 Harness 到最新版</button>
+      </div>
+      <div class="quiz-fb" id="q46fb"></div>
+    </div>
+  </div>
+</section>
+
+<!-- 3.5 -->
+<section class="section" id="s35">
+  <div class="sec-kicker">3.5 · 创造</div>
+  <h2 class="sec-title">Vibe Coding：用对话制造你的第一个插件</h2>
+  <div class="prose">
+    <p>这一节是 Part 3 的核心。你不需要写代码，只需要<strong>把需求说清楚</strong>——剩下的交给对话。这个过程叫 Vibe Coding（氛围编程），实质是：<strong>把"规格说明"交给 AI 去实现，你保留规格与判断</strong>。</p>
+    <p>自制插件走四步循环：</p>
+    <ol class="steps">
+      <li><strong>规格</strong>：把需求说清楚（用 2.5-2.6 节的三要素框架）。</li>
+      <li><strong>生成</strong>：让 AI 写出插件。</li>
+      <li><strong>测试</strong>：立刻用一次，看效果。</li>
+      <li><strong>迭代</strong>：把"不满意"变成下一句指令，循环到满意。</li>
+    </ol>
+    <p>完整实战——做一个"中文写作规范"技能插件。第一句话：</p>
+    <div class="prompt-card">
+      <div class="prompt-head"><span class="prompt-title">① 说清规格</span><button class="copy-btn" onclick="copyPrompt(this)">复制</button></div>
+      <div class="prompt-body"><div class="prompt-text">我想为 Harness 做一个"中文写作规范"技能插件，用途：当我激活它时，你写的所有中文都要遵守以下规则——
+1. 句子平均不超过 25 字；2. 少用"的"字结构；3. 每段开头不重复用词；4. 语气冷静克制，不用感叹号堆砌；5. 数字一律用阿拉伯数字。
+请直接生成这个插件的文件，并告诉我安装和激活方法。</div></div>
+    </div>
+
+    <h4>生活版：同一个方法，做一个"家庭出游计划器"</h4>
+    <p>把同样的四步循环用在生活里——给全家做一个"出游计划生成器"：</p>
+    <div class="prompt-card">
+      <div class="prompt-head"><span class="prompt-title">生活案例：自制出游计划插件</span><button class="copy-btn" onclick="copyPrompt(this)">复制</button></div>
+      <div class="prompt-body"><div class="prompt-text">请为我做一个"家庭出游计划"技能插件，规格如下：
+【用途】当我给它"目的地 + 天数 + 成员构成（如 2 大人 1 小孩）"时，它自动生成一份完整计划。
+【要求】每天分上午/下午/晚上三段安排；亲子场景要预留午休和用餐时间；附一份"行李清单"；预算按成员分别估算。
+请直接生成插件文件，并告诉我安装和激活方法。</div></div>
+    </div>
+    <p>看到没——<strong>规格、生成、测试、迭代，四步循环和做技术插件完全一样</strong>。你不需要懂代码，只需要知道"我家出游需要什么"。这就是"创造权民主化"的日常形态。</p>
+    <div class="quiz" id="q27">
+      <div class="quiz-head"><span class="quiz-tag">练习 3.5</span></div>
+      <div class="quiz-q">Vibe Coding 的实质是？</div>
+      <div class="quiz-opts">
+        <button class="quiz-opt" data-opt="A" onclick="answer('q27',this,'C')"><span class="letter">A</span>让 AI 替你做所有决策，你完全不用动脑</button>
+        <button class="quiz-opt" data-opt="B" onclick="answer('q27',this,'C')"><span class="letter">B</span>把编码外包给 AI，同时把"规格"和"判断"也外包</button>
+        <button class="quiz-opt" data-opt="C" onclick="answer('q27',this,'C')"><span class="letter">C</span>把编码外包给 AI，你保留最值钱的两件事：规格（要什么）与判断（好不好）</button>
+        <button class="quiz-opt" data-opt="D" onclick="answer('q27',this,'C')"><span class="letter">D</span>只有程序员才能用的高级技巧</button>
+      </div>
+      <div class="quiz-fb" id="q27fb"></div>
+    </div>
+    <div class="quiz" id="q47">
+      <div class="quiz-head"><span class="quiz-tag">练习 3.5</span></div>
+      <div class="quiz-q">自制插件的第一步（也是最关键的一步）是？</div>
+      <div class="quiz-opts">
+        <button class="quiz-opt" data-opt="A" onclick="answer('q47',this,'A')"><span class="letter">A</span>把需求说清楚（规格）——用"目标+背景+约束"描述你要什么</button>
+        <button class="quiz-opt" data-opt="B" onclick="answer('q47',this,'A')"><span class="letter">B</span>直接让 AI 生成代码，先跑起来再说</button>
+        <button class="quiz-opt" data-opt="C" onclick="answer('q47',this,'A')"><span class="letter">C</span>先去网上找一个模板</button>
+        <button class="quiz-opt" data-opt="D" onclick="answer('q47',this,'A')"><span class="letter">D</span>先学会编程语言</button>
+      </div>
+      <div class="quiz-fb" id="q47fb"></div>
+    </div>
+  </div>
+</section>
+
+<!-- 3.6 -->
+<section class="section" id="s36">
+  <div class="sec-kicker">3.6 · 迭代</div>
+  <h2 class="sec-title">迭代：把"不满意"变成下一句指令</h2>
+  <div class="prose">
+    <p>AI 生成的东西很少一次完美——这不奇怪，连人类开发也靠迭代。关键是你会不会"提反馈"。差劲的反馈："不行，重做。"好的反馈：<strong>指出具体问题 + 给出期望标准</strong>。</p>
+    <p>继续上面的例子，测试后发现问题：</p>
+    <div class="prompt-card">
+      <div class="prompt-head"><span class="prompt-title">③→④ 测试后的迭代反馈</span><button class="copy-btn" onclick="copyPrompt(this)">复制</button></div>
+      <div class="prompt-body"><div class="prompt-text">刚测试发现两点问题：规则 2 没执行到位（"的"字还是太多）；规则 4 在情绪化段落里应该放松。请更新插件：把规则 2 的判定标准收紧，并为规则 4 增加"允许例外场景"的说明。</div></div>
+    </div>
+    <p>注意这条反馈的结构：<strong>先给事实（测试发现了什么），再给期望（应该怎么改）</strong>。这和 2.8 节的"纠偏"是同一套沟通逻辑——把模糊情绪翻译成具体指令。</p>
+    <div class="quiz" id="q28">
+      <div class="quiz-head"><span class="quiz-tag">练习 3.6</span></div>
+      <div class="quiz-q">AI 生成的插件测试结果不理想，最有效的反馈方式是？</div>
+      <div class="quiz-opts">
+        <button class="quiz-opt" data-opt="A" onclick="answer('q28',this,'D')"><span class="letter">A</span>"不行，重做。"</button>
+        <button class="quiz-opt" data-opt="B" onclick="answer('q28',this,'D')"><span class="letter">B</span>"你还是不行，我自己来。"</button>
+        <button class="quiz-opt" data-opt="C" onclick="answer('q28',this,'D')"><span class="letter">C</span>"随便改改，别太认真。"</button>
+        <button class="quiz-opt" data-opt="D" onclick="answer('q28',this,'D')"><span class="letter">D</span>"测试发现 X 问题（具体事实）；请按 Y 标准调整（具体期望）。"</button>
+      </div>
+      <div class="quiz-fb" id="q28fb"></div>
+    </div>
+  </div>
+</section>
+
+<!-- 3.7 -->
+<section class="section" id="s37">
+  <div class="sec-kicker">3.7 · 组合</div>
+  <h2 class="sec-title">组合：当插件开始协作</h2>
+  <div class="prose">
+    <p>单个插件解决单点问题；<strong>组合起来的插件，能解决你从没想过的问题</strong>。这一节讲组合，也讲组合背后的思维。</p>
+    <p>看一个真实的组合案例——从"搜资料"到"自动周报"：</p>
+    <ol class="steps">
+      <li><strong>目标系统</strong>：设一个目标——"每周自动生成本周 AI 行业周报"。</li>
+      <li><strong>搜索</strong>：每周日，AI 自动搜索本周 AI 领域的重要新闻。</li>
+      <li><strong>读写文件</strong>：把周报写入 <code>weekly-report.md</code> 并归档。</li>
+    </ol>
+    <p>三个"普通"插件，组合出一个"自动周报系统"。这个系统在任何单个插件单独存在时都不存在——<strong>它诞生于组合</strong>。</p>
+    <p>为什么插件能协作？因为<strong>接口</strong>——每个插件都按同一套规则与外界对话。这听起来技术，但本质是常识：为什么乐高积木能拼出一切？因为每块积木的凸点规格一致。<strong>让东西协作的前提，是它们遵循共同规则</strong>。</p>
+    <div class="quiz" id="q29">
+      <div class="quiz-head"><span class="quiz-tag">练习 3.7</span></div>
+      <div class="quiz-q">"搜索 + 目标系统 + 读写文件"组合出自动周报系统，这说明？</div>
+      <div class="quiz-opts">
+        <button class="quiz-opt" data-opt="A" onclick="answer('q29',this,'A')"><span class="letter">A</span>新系统的能力诞生于插件的组合，而非任何单个插件本身</button>
+        <button class="quiz-opt" data-opt="B" onclick="answer('q29',this,'A')"><span class="letter">B</span>插件必须巨大且万能才有用</button>
+        <button class="quiz-opt" data-opt="C" onclick="answer('q29',this,'A')"><span class="letter">C</span>插件越多，系统越混乱</button>
+        <button class="quiz-opt" data-opt="D" onclick="answer('q29',this,'A')"><span class="letter">D</span>组合只对程序员有效</button>
+      </div>
+      <div class="quiz-fb" id="q29fb"></div>
+    </div>
+  </div>
+</section>
+
+<!-- 3.8 -->
+<section class="section" id="s38">
+  <div class="sec-kicker">3.8 · 阶段小结</div>
+  <h2 class="sec-title">Part 3 小结：你已经是一个"系统构建者"了</h2>
+  <div class="prose">
+    <p>回头看 Part 3：你理解了生态的价值（3.1）、插件是一个能力包（3.2）、选型是信任决策（3.3）、会用三条命令管理（3.4）、能用对话造插件（3.5-3.6）、懂得了组合的力量（3.7）。</p>
+    <p>现在你能做到的事，三个月前你可能认为只有程序员才能做：<strong>给一个 AI 系统安装新能力、用对话制造新能力、把能力组合成新系统</strong>。你已经站在"开发者"的门槛上了——而 Part 4 会带你跨过它。</p>
+    <div class="quiz" id="q30">
+      <div class="quiz-head"><span class="quiz-tag">Part 3 综合练习</span></div>
+      <div class="quiz-q">有人问："我又不会写代码，怎么开发 AI 功能？"最符合这本书主张的回答是？</div>
+      <div class="quiz-opts">
+        <button class="quiz-opt" data-opt="A" onclick="answer('q30',this,'C')"><span class="letter">A</span>"那你确实没法开发，去学编程吧。"</button>
+        <button class="quiz-opt" data-opt="B" onclick="answer('q30',this,'C')"><span class="letter">B</span>"用现成的就行，别想造新的。"</button>
+        <button class="quiz-opt" data-opt="C" onclick="answer('q30',this,'C')"><span class="letter">C</span>"开发不一定要写代码——把规格说清楚，AI 帮你实现；你负责判断好不好。"</button>
+        <button class="quiz-opt" data-opt="D" onclick="answer('q30',this,'C')"><span class="letter">D</span>"只有付费用户才能开发。"</button>
+      </div>
+      <div class="quiz-fb" id="q30fb"></div>
+    </div>
+    <div class="mastery-line"><span class="ml-label">本部分掌握度</span><div class="ml-bar"><div class="ml-fill" id="ml-part3"></div></div><span id="m-part3">0/10</span></div>
+    <div class="ach-wall" id="achWall3">
+      <div class="ach" id="ach-part3" data-ach="part3"><span class="icon">Ⅲ</span><div class="name">扩展者</div><div class="desc">完成 Part 3 · 开发</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== PART 4 创造 ==================== -->
+<div class="part-divider" id="part4">
+  <div class="part-label">Part 4 · 创造（100→∞）</div>
+  <div class="part-title">设计你自己的 Agent</div>
+  <div class="part-desc">八节课程，从理论到实战：理解三大支柱、掌握设计方法论、完成一个真实 Agent、探索高级模式。这是本书的终点，也是你创造的起点。</div>
+</div>
+
+<!-- 4.1 -->
+<section class="section" id="s41">
+  <div class="sec-kicker">4.1 · 理论</div>
+  <h2 class="sec-title">Agent 设计的三大支柱</h2>
+  <div class="prose">
+    <p>设计一个 Agent，就是回答三个问题：<strong>它要达成什么目标（规划）？它靠什么记住过程（记忆）？它用什么接触世界（工具）？</strong>这三根支柱，缺一根，Agent 就会跛脚。</p>
+    <ul>
+      <li><strong>规划（Planning）</strong>：没有规划的 Agent 只是"兵来将挡"——你说一步它走一步。有规划的 Agent 会先把目标拆成步骤，再执行。</li>
+      <li><strong>记忆（Memory）</strong>：它怎么记住"做到哪一步了、之前发现了什么"？靠上下文、靠文件、靠目标状态（1.8 节的三层记忆）。</li>
+      <li><strong>工具（Tools）</strong>：它要用什么手脚完成任务？工具决定能力的边界（1.5 节）。</li>
+    </ul>
+    <p>注意：这三根支柱你在 Part 1 都见过——闭环（规划）、上下文（记忆）、工具（行动）。现在它们从"概念"变成了"设计参数"。<strong>设计 Agent 不是造一个新 AI，而是给一个聪明的脑子安排工作方式</strong>。</p>
+    <div class="quiz" id="q31">
+      <div class="quiz-head"><span class="quiz-tag">练习 4.1</span></div>
+      <div class="quiz-q">设计 Agent 时，三大支柱指的是？</div>
+      <div class="quiz-opts">
+        <button class="quiz-opt" data-opt="A" onclick="answer('q31',this,'D')"><span class="letter">A</span>硬件、软件、网络</button>
+        <button class="quiz-opt" data-opt="B" onclick="answer('q31',this,'D')"><span class="letter">B</span>价格、速度、颜值</button>
+        <button class="quiz-opt" data-opt="C" onclick="answer('q31',this,'D')"><span class="letter">C</span>训练、微调、部署</button>
+        <button class="quiz-opt" data-opt="D" onclick="answer('q31',this,'D')"><span class="letter">D</span>规划（怎么想）、记忆（怎么记）、工具（怎么做）</button>
+      </div>
+      <div class="quiz-fb" id="q31fb"></div>
+    </div>
+  </div>
+</section>
+
+<!-- 4.2 -->
+<section class="section" id="s42">
+  <div class="sec-kicker">4.2 · 规划</div>
+  <h2 class="sec-title">规划：分解、反思、验证</h2>
+  <div class="prose">
+    <p>规划是三大支柱里最抽象、也最决定"聪明与否"的一根。可以从三个层面理解它：</p>
+    <ul>
+      <li><strong>任务分解（Decomposition）</strong>：把大目标切成可执行的子任务。写报告 → 收集资料 → 搭框架 → 填充 → 校对。没有分解，再聪明的大脑面对大任务也会乱。</li>
+      <li><strong>反思（Reflection）</strong>：每完成一阶段，回头检查"这步做得对吗？偏离目标了吗？"。反思是规划在时间轴上的延续——它让 Agent 不会闷头跑偏。</li>
+      <li><strong>验证（Verification）</strong>：不轻信自己的输出，主动测试、检查、修正。验证把规划从"想法"变成"闭环"——它是 1.3 节闭环在规划层面的体现。</li>
+    </ul>
+    <div class="insight">
+      <div class="t">认知要点</div>
+      <div class="b">你可以让 Agent 更会规划——只要你在目标里写清楚："先给出你的执行计划，每完成一步做一次自查，全部完成后验证一遍再交付。"这是在给它的闭环里加入"反思"和"验证"两个环节。</div>
+    </div>
+    <div class="quiz" id="q32">
+      <div class="quiz-head"><span class="quiz-tag">练习 4.2</span></div>
+      <div class="quiz-q">"反思"在 Agent 的规划中指的是？</div>
+      <div class="quiz-opts">
+        <button class="quiz-opt" data-opt="A" onclick="answer('q32',this,'B')"><span class="letter">A</span>把任务一次性全部做完再回头看</button>
+        <button class="quiz-opt" data-opt="B" onclick="answer('q32',this,'B')"><span class="letter">B</span>每完成一阶段回头检查"做得对吗、偏离目标了吗"</button>
+        <button class="quiz-opt" data-opt="C" onclick="answer('q32',this,'B')"><span class="letter">C</span>让 AI 反思自己的心情</button>
+        <button class="quiz-opt" data-opt="D" onclick="answer('q32',this,'B')"><span class="letter">D</span>用户每句话都要让 AI 重想一遍</button>
+      </div>
+      <div class="quiz-fb" id="q32fb"></div>
+    </div>
+    <div class="quiz" id="q33">
+      <div class="quiz-head"><span class="quiz-tag">练习 4.2</span></div>
+      <div class="quiz-q">你希望 AI 做任务时"先给出执行计划、每步自查、完成前验证"，本质是在强化它的哪项能力？</div>
+      <div class="quiz-opts">
+        <button class="quiz-opt" data-opt="A" onclick="answer('q33',this,'A')"><span class="letter">A</span>规划（分解 + 反思 + 验证）</button>
+        <button class="quiz-opt" data-opt="B" onclick="answer('q33',this,'A')"><span class="letter">B</span>记忆</button>
+        <button class="quiz-opt" data-opt="C" onclick="answer('q33',this,'A')"><span class="letter">C</span>工具</button>
+        <button class="quiz-opt" data-opt="D" onclick="answer('q33',this,'A')"><span class="letter">D</span>界面设计</button>
+      </div>
+      <div class="quiz-fb" id="q33fb"></div>
+    </div>
+  </div>
+</section>
+
+<!-- 4.3 -->
+<section class="section" id="s43">
+  <div class="sec-kicker">4.3 · 记忆</div>
+  <h2 class="sec-title">记忆设计：三层各司其职</h2>
+  <div class="prose">
+    <p>设计 Agent 的记忆，就是决定"信息流到哪层"。回顾 1.8 节的三层：</p>
+    <table class="compare-table">
+      <thead><tr><th>记忆层</th><th>特点</th><th>适合放什么</th></tr></thead>
+      <tbody>
+        <tr><td>对话上下文</td><td>临时、易满、易丢</td><td>当前任务的进行中状态</td></tr>
+        <tr><td>文件系统</td><td>永久、可检索、跨会话</td><td>长期资料、结论、项目约定</td></tr>
+        <tr><td>目标状态</td><td>独立于对话、自动延续</td><td>任务目标与进度</td></tr>
+      </tbody>
+    </table>
+    <p>一个常见设计错误：把所有东西都塞进对话上下文——那是最容易满、最容易丢的一层。正确的分工是：<strong>重要的、长期的，落盘；临时的、进行中的，留在上下文</strong>。</p>
+    <p>你在 2.7 节已经练过这个技能，现在它升级成了"设计原则"：<strong>决定一个 Agent 好不好的关键，往往不在它多聪明，而在它把信息存在哪一层</strong>。</p>
+    <div class="quiz" id="q34">
+      <div class="quiz-head"><span class="quiz-tag">练习 4.3</span></div>
+      <div class="quiz-q">设计 Agent 时，"项目的重要约定（如代码规范）"最应该存在哪层记忆？</div>
+      <div class="quiz-opts">
+        <button class="quiz-opt" data-opt="A" onclick="answer('q34',this,'B')"><span class="letter">A</span>对话上下文——反正每轮都会重说</button>
+        <button class="quiz-opt" data-opt="B" onclick="answer('q34',this,'B')"><span class="letter">B</span>文件系统——写进项目文档，随时可读，跨会话不丢</button>
+        <button class="quiz-opt" data-opt="C" onclick="answer('q34',this,'B')"><span class="letter">C</span>不存储，让 AI 凭感觉</button>
+        <button class="quiz-opt" data-opt="D" onclick="answer('q34',this,'B')"><span class="letter">D</span>存在用户脑子里，每次提醒 AI</button>
+      </div>
+      <div class="quiz-fb" id="q34fb"></div>
+    </div>
+    <div class="quiz" id="q48">
+      <div class="quiz-head"><span class="quiz-tag">练习 4.3</span></div>
+      <div class="quiz-q">三层记忆与对应物的正确搭配是？</div>
+      <div class="quiz-opts">
+        <button class="quiz-opt" data-opt="A" onclick="answer('q48',this,'D')"><span class="letter">A</span>短期=文件系统；长期=对话；目标=云盘</button>
+        <button class="quiz-opt" data-opt="B" onclick="answer('q48',this,'D')"><span class="letter">B</span>短期=数据库；长期=内存；目标=缓存</button>
+        <button class="quiz-opt" data-opt="C" onclick="answer('q48',this,'D')"><span class="letter">C</span>三层记忆都存放在用户脑子里</button>
+        <button class="quiz-opt" data-opt="D" onclick="answer('q48',this,'D')"><span class="letter">D</span>短期记忆=对话上下文；长期记忆=文件系统；目标记忆=目标状态</button>
+      </div>
+      <div class="quiz-fb" id="q48fb"></div>
+    </div>
+  </div>
+</section>
+
+<!-- 4.4 -->
+<section class="section" id="s44">
+  <div class="sec-kicker">4.4 · 工具</div>
+  <h2 class="sec-title">工具设计：匹配，而非堆砌</h2>
+  <div class="prose">
+    <p>工具决定能力边界（1.5 节），但设计 Agent 时有一条更微妙的准则：<strong>工具不是越多越好，是越匹配越好</strong>。</p>
+    <ul>
+      <li><strong>少配一个关键工具</strong> → Agent 只能"纸上谈兵"，明明能做的做不了。</li>
+      <li><strong>多配了无关工具</strong> → Agent 可能做出多余动作，甚至"手里有锤子，看什么都像钉子"。</li>
+    </ul>
+    <p>正确的做法是<strong>从输出反推工具</strong>：先想清楚它要交付什么，再倒推它需要哪些手脚。要生成报告？需要读文件、写文件。要上网核实信息？需要搜索。要改代码？需要读、写、跑命令。</p>
+    <div class="insight">
+      <div class="t">认知要点</div>
+      <div class="b">工具设计的第一原则：<strong>从目标倒推工具，而不是从工具倒推目标</strong>。先想清楚"它要完成什么"，再决定"给它什么手脚"。</div>
+    </div>
+    <div class="quiz" id="q35">
+      <div class="quiz-head"><span class="quiz-tag">练习 4.4</span></div>
+      <div class="quiz-q">你要设计一个"周报生成 Agent"（读取 git 记录并生成周报文件），它最需要哪些工具？</div>
+      <div class="quiz-opts">
+        <button class="quiz-opt" data-opt="A" onclick="answer('q35',this,'C')"><span class="letter">A</span>只读工具（read 就够了）</button>
+        <button class="quiz-opt" data-opt="B" onclick="answer('q35',this,'C')"><span class="letter">B</span>上网搜索 + 图片识别</button>
+        <button class="quiz-opt" data-opt="C" onclick="answer('q35',this,'C')"><span class="letter">C</span>能执行 git 命令 + 读文件 + 写文件</button>
+        <button class="quiz-opt" data-opt="D" onclick="answer('q35',this,'C')"><span class="letter">D</span>尽量给最多的工具，反正无害</button>
+      </div>
+      <div class="quiz-fb" id="q35fb"></div>
+    </div>
+  </div>
+</section>
+
+<!-- 4.5 -->
+<section class="section" id="s45">
+  <div class="sec-kicker">4.5 · 方法论</div>
+  <h2 class="sec-title">设计方法论：五步从想法到 Agent</h2>
+  <div class="prose">
+    <p>理论说完了，方法论上场。设计任何一个 Agent，都可以走这五步——每一步都产出一段"可以复制给 Harness 的话"：</p>
+    <ol class="steps">
+      <li><strong>定义问题（一句话）</strong>：它解决谁的什么问题？"我的知识管理一团糟"→"它帮我整理、关联、检索笔记"。</li>
+      <li><strong>定义输入输出</strong>：它吃什么、吐什么？输入：我的笔记文件夹；输出：分类后的笔记 + 关联图谱 + 检索回答。</li>
+      <li><strong>选工具</strong>：对照输出反推需要的手脚（4.4 节）。</li>
+      <li><strong>定工作流</strong>：它拿到输入后按什么顺序干活？画一条简单的流程线：收集 → 分类 → 建索引 → 待查询。</li>
+      <li><strong>写验收标准</strong>：怎么算"做好了"？"问它'我去年关于 Rust 的笔记有哪些'，能 30 秒内给出准确清单"。</li>
+    </ol>
+    <div class="quiz" id="q36">
+      <div class="quiz-head"><span class="quiz-tag">练习 4.5</span></div>
+      <div class="quiz-q">五步设计法的正确顺序是？</div>
+      <div class="quiz-opts">
+        <button class="quiz-opt" data-opt="A" onclick="answer('q36',this,'B')"><span class="letter">A</span>选工具 → 定义问题 → 写验收 → 定工作流 → 定义输入输出</button>
+        <button class="quiz-opt" data-opt="B" onclick="answer('q36',this,'B')"><span class="letter">B</span>定义问题 → 定义输入输出 → 选工具 → 定工作流 → 写验收标准</button>
+        <button class="quiz-opt" data-opt="C" onclick="answer('q36',this,'B')"><span class="letter">C</span>写验收 → 选工具 → 定义问题 → 定工作流 → 定义输入输出</button>
+        <button class="quiz-opt" data-opt="D" onclick="answer('q36',this,'B')"><span class="letter">D</span>定工作流 → 写验收 → 选工具 → 定义输入输出 → 定义问题</button>
+      </div>
+      <div class="quiz-fb" id="q36fb"></div>
+    </div>
+  </div>
+</section>
+
+<!-- 4.6 -->
+<section class="section" id="s46">
+  <div class="sec-kicker">4.6 · 实战</div>
+  <h2 class="sec-title">完整实战：把五步变成一段对话</h2>
+  <div class="prose">
+    <p>这一节不教新概念，只做一件事：<strong>完整走一遍五步法</strong>。你会在对话中看到：设计 → 实现 → 测试 → 迭代 的完整闭环。</p>
+    <p>开场的第一段话（五步的规格合成一段）：</p>
+    <div class="prompt-card">
+      <div class="prompt-head"><span class="prompt-title">第一步：提出完整设计需求</span><button class="copy-btn" onclick="copyPrompt(this)">复制</button></div>
+      <div class="prompt-body"><div class="prompt-text">我要做一个"周报生成 Agent"，规格如下：
+【问题】我每周要写周报给老板，总是临时整理，费时又漏项。
+【输入输出】输入：本周我项目的 git 提交记录 + 工作目录变更；输出：一份 markdown 周报，含"本周完成 / 遇到的问题 / 下周计划"三部分。
+【工具】需要能执行 git 命令、读文件、写文件。
+【工作流】读取提交记录 → 按日期归类 → 对照项目文件判断每项影响 → 生成周报 → 保存为 report.md。
+【验收】我运行它后，report.md 能准确列出本周每次提交对应的说明。
+请先确认你的理解，再开始实现。实现后告诉我怎么用。</div></div>
+    </div>
+    <p>过程中你几乎一定会遇到下面至少一种"正常的意外"，别慌：</p>
+    <ul>
+      <li><strong>它先反问澄清</strong>：规格有歧义，你补充回答即可——比它闷头做错强。</li>
+      <li><strong>第一版不完美</strong>：跑一次看结果，用 3.6 节的反馈结构让它修。</li>
+      <li><strong>权限被拒</strong>：它想读工作区之外的东西，确认后允许或调整目录。</li>
+    </ul>
+    <p>最后，别忘了复盘（2.10 节）——让 AI 把经验写进项目笔记，让"未来的它"比"过去的它"更懂你。Agent 不是一次造完的，是<strong>养</strong>出来的。</p>
+    <div class="quiz" id="q37">
+      <div class="quiz-head"><span class="quiz-tag">练习 4.6</span></div>
+      <div class="quiz-q">AI 实现第一版后，你"跑一次看结果"，发现周报里提交说明没有按项目分组。此时最合理的下一步是？</div>
+      <div class="quiz-opts">
+        <button class="quiz-opt" data-opt="A" onclick="answer('q37',this,'B')"><span class="letter">A</span>放弃，这个方案行不通</button>
+        <button class="quiz-opt" data-opt="B" onclick="answer('q37',this,'B')"><span class="letter">B</span>用具体反馈让它修改："提交说明需要按项目分组，请调整工作流并重新生成"</button>
+        <button class="quiz-opt" data-opt="C" onclick="answer('q37',this,'B')"><span class="letter">C</span>自己打开代码，手动改掉</button>
+        <button class="quiz-opt" data-opt="D" onclick="answer('q37',this,'B')"><span class="letter">D</span>把整个规格重写一遍，完全推倒</button>
+      </div>
+      <div class="quiz-fb" id="q37fb"></div>
+    </div>
+  </div>
+</section>
+
+<!-- 4.7 -->
+<section class="section" id="s47">
+  <div class="sec-kicker">4.7 · 高级</div>
+  <h2 class="sec-title">高级模式：分身、并行与工作流</h2>
+  <div class="prose">
+    <p>你设计的 Agent 越来越大，终于撞上一个瓶颈：<strong>一件事，一个脑子干不完</strong>。这时候该上高级模式了。三种工具，三种"扩规模"的方式：</p>
+    <table class="compare-table">
+      <thead><tr><th>工具</th><th>解决什么</th><th>什么时候用</th></tr></thead>
+      <tbody>
+        <tr><td><code>subagent</code></td><td>把一个独立子任务交给一个全新 Agent，它用自己的上下文干完回来汇报</td><td>子任务彼此独立、不需要主对话背景</td></tr>
+        <tr><td><code>subagent_fork</code></td><td>继承当前对话背景的分身，基于已有讨论继续深入</td><td>子任务依赖当前上下文</td></tr>
+        <tr><td><code>workflow</code></td><td>编排多个分身并行/分阶段协作，最后汇总</td><td>任务能拆成多条流水线</td></tr>
+      </tbody>
+    </table>
+    <p>怎么选？一个简单的判断：<strong>子任务独立 → subagent；要接续当前对话 → subagent_fork；要同时协调很多子任务 → workflow</strong>。</p>
+    <div class="prompt-card">
+      <div class="prompt-head"><span class="prompt-title">用自然语言描述一个工作流</span><button class="copy-btn" onclick="copyPrompt(this)">复制</button></div>
+      <div class="prompt-body"><div class="prompt-text">请用工作流处理 ./articles 下的 20 篇文章：
+1. 派 4 个分身，每个负责 5 篇，各自总结每篇核心观点；
+2. 全部完成后，汇总所有总结；
+3. 生成一份跨文章的"主题脉络报告"保存为 synthesis.md。
+请直接运行，并汇报每步进度。</div></div>
+    </div>
+    <div class="insight">
+      <div class="t">核心认知</div>
+      <div class="b">分身与工作流不是"更聪明"，而是"更能并行"。它们的适用前提是同一个：<strong>任务能被干净地拆成独立的部分</strong>。拆得越干净，并行得越充分。所以设计复杂系统时，先想"怎么拆"，再想"怎么并"。</div>
+    </div>
+    <div class="quiz" id="q38">
+      <div class="quiz-head"><span class="quiz-tag">练习 4.7</span></div>
+      <div class="quiz-q">你要"把 20 篇文章各翻译成英文，并汇总成一本合集"。最合适的方式是？</div>
+      <div class="quiz-opts">
+        <button class="quiz-opt" data-opt="A" onclick="answer('q38',this,'A')"><span class="letter">A</span>用 workflow：把 20 篇分给几个分身并行翻译，最后汇总</button>
+        <button class="quiz-opt" data-opt="B" onclick="answer('q38',this,'A')"><span class="letter">B</span>在一个对话里一次让 AI 翻译完 20 篇</button>
+        <button class="quiz-opt" data-opt="C" onclick="answer('q38',this,'A')"><span class="letter">C</span>用 subagent_fork 派一个继承背景的分身全部搞定</button>
+        <button class="quiz-opt" data-opt="D" onclick="answer('q38',this,'A')"><span class="letter">D</span>翻译和汇总不能组合，只能分开做</button>
+      </div>
+      <div class="quiz-fb" id="q38fb"></div>
+    </div>
+    <div class="quiz" id="q49">
+      <div class="quiz-head"><span class="quiz-tag">练习 4.7</span></div>
+      <div class="quiz-q">为什么"5 个互不相关的独立子任务"适合用 subagent 而不是堆在一个对话里？</div>
+      <div class="quiz-opts">
+        <button class="quiz-opt" data-opt="A" onclick="answer('q49',this,'B')"><span class="letter">A</span>因为 subagent 更便宜</button>
+        <button class="quiz-opt" data-opt="B" onclick="answer('q49',this,'B')"><span class="letter">B</span>因为每个分身有自己的"小桌子"（独立上下文），互不挤占还能并行，不会把主对话的上下文撑爆</button>
+        <button class="quiz-opt" data-opt="C" onclick="answer('q49',this,'B')"><span class="letter">C</span>因为主对话无法理解多个任务</button>
+        <button class="quiz-opt" data-opt="D" onclick="answer('q49',this,'B')"><span class="letter">D</span>因为 subagent 比主 Agent 更聪明</button>
+      </div>
+      <div class="quiz-fb" id="q49fb"></div>
+    </div>
+  </div>
+</section>
+
+<!-- 4.8 -->
+<section class="section" id="s48">
+  <div class="sec-kicker">4.8 · 结业</div>
+  <h2 class="sec-title">结业：创造者的道路</h2>
+  <div class="prose">
+    <p>回顾这一路：你先理解了 AI 需要身体（Part 1），然后学会了驾驭它（Part 2），接着能给它加新手脚（Part 3），最后能设计它的工作方式（Part 4）。四个阶段不是终点，是一个螺旋——<strong>现在你回头读 Part 1，会看到完全不同的东西</strong>。</p>
+    <p>给你三句话，作为这本书的结尾：</p>
+    <ol class="steps">
+      <li><strong>工具会更新，思维模型不会。</strong>闭环、组合、上下文、目标——这些概念十年后依然成立。</li>
+      <li><strong>你的优势不是技术，是判断力。</strong>AI 负责实现，你负责"要什么"与"算不算好"。</li>
+      <li><strong>去造一个属于你的东西。</strong>哪怕它很小。附录的"脑洞实验室"里，有五个方向等着你。</li>
+    </ol>
+    <div class="quiz" id="q39">
+      <div class="quiz-head"><span class="quiz-tag">结业综合练习</span></div>
+      <div class="quiz-q">学完这本书，你最大的认知变化应该是？</div>
+      <div class="quiz-opts">
+        <button class="quiz-opt" data-opt="A" onclick="answer('q39',this,'B')"><span class="letter">A</span>学会了背更多的提示词模板</button>
+        <button class="quiz-opt" data-opt="B" onclick="answer('q39',this,'B')"><span class="letter">B</span>理解了"想与做的闭环"这一底层模型，能自己设计 AI 的工作方式</button>
+        <button class="quiz-opt" data-opt="C" onclick="answer('q39',this,'B')"><span class="letter">C</span>确认了 AI 只是玩具，不能做事</button>
+        <button class="quiz-opt" data-opt="D" onclick="answer('q39',this,'B')"><span class="letter">D</span>学会了给 AI 写代码</button>
+      </div>
+      <div class="quiz-fb" id="q39fb"></div>
+    </div>
+    <div class="mastery-line"><span class="ml-label">本部分掌握度</span><div class="ml-bar"><div class="ml-fill" id="ml-part4"></div></div><span id="m-part4">0/11</span></div>
+    <div class="ach-wall" id="achWall4">
+      <div class="ach" id="ach-part4" data-ach="part4"><span class="icon">Ⅳ</span><div class="name">创造者</div><div class="desc">完成 Part 4 · 创造</div></div>
+      <div class="ach" id="ach-all" data-ach="all"><span class="icon">●</span><div class="name">通读全书</div><div class="desc">完成全部四部分</div></div>
+      <div class="ach" id="ach-dojo" data-ach="dojo"><span class="icon">✓</span><div class="name">练功达人</div><div class="desc">完成全部练习</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== 附录 ==================== -->
+<div class="part-divider" id="part5">
+  <div class="part-label">附录</div>
+  <div class="part-title">常用参考</div>
+</div>
+
+<!-- 附录A 术语表 -->
+<section class="section" id="glossary">
+  <div class="sec-kicker">附录 A</div>
+  <h2 class="sec-title">术语表</h2>
+  <div class="prose">
+    <table class="compare-table">
+      <thead><tr><th>术语</th><th>一句话解释</th></tr></thead>
+      <tbody>
+        <tr><td><strong>LLM</strong></td><td>大语言模型，一台"预测下一个词"的机器；本书语境里的"大脑"。</td></tr>
+        <tr><td><strong>Agent</strong></td><td>能自主运行"思考→行动→观察"闭环的 AI，即"有身体的 AI"。</td></tr>
+        <tr><td><strong>闭环</strong></td><td>Agent 的核心工作方式：思考→行动→观察→再思考，直到任务完成。</td></tr>
+        <tr><td><strong>工具（Tool）</strong></td><td>Agent 可调用的功能（读文件、执行命令、上网…），即它的"手脚"。</td></tr>
+        <tr><td><strong>插件（Plugin）</strong></td><td>给 Harness 加能力的积木；工具、技能、界面都可做成插件。</td></tr>
+        <tr><td><strong>上下文（Context）</strong></td><td>AI 此刻能看见的所有文字，相当于短期记忆；有容量上限。</td></tr>
+        <tr><td><strong>沙箱（Sandbox）</strong></td><td>安全围栏：默认只读、受限写入、越界申请，用来换取信任。</td></tr>
+        <tr><td><strong>目标系统（Goal）</strong></td><td>让 Agent 跨多轮自动推进任务的机制，即它的"意志力"。</td></tr>
+        <tr><td><strong>子代理（Subagent）</strong></td><td>Agent 派出的分身，独立上下文，干完回来汇报。</td></tr>
+        <tr><td><strong>工作流（Workflow）</strong></td><td>编排多个分身并行/分阶段协作的机制。</td></tr>
+        <tr><td><strong>终端（Terminal）</strong></td><td>用文字命令操控电脑的窗口；Windows 用 PowerShell，macOS 用"终端"。</td></tr>
+        <tr><td><strong>Node.js / npm</strong></td><td>程序运行环境 / 它的应用商店；Harness 跑在 Node 上，用 npm 安装。</td></tr>
+        <tr><td><strong>API Key</strong></td><td>证明你有权调用 AI 服务的密钥；在 platform.deepseek.com 创建。</td></tr>
+        <tr><td><strong>Profile</strong></td><td>一套配置方案；不同 Profile 可有不同插件与界面（如 web / tui / headless）。</td></tr>
+        <tr><td><strong>Vibe Coding</strong></td><td>"氛围编程"：不写代码、只描述需求，让 AI 实现。实质是规格与判断的保留。</td></tr>
+        <tr><td><strong>Prompt（提示词）</strong></td><td>你发给 AI 的指令；本质是沟通。好指令 = 目标 + 背景 + 约束。</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- 附录B 避坑 -->
+<section class="section" id="pitfalls">
+  <div class="sec-kicker">附录 B</div>
+  <h2 class="sec-title">避坑急救站</h2>
+  <div class="prose">
+    <p>九条新手高频坑，每条一句"修复咒语"（点击可复制，直接在对话里发给 AI 或粘贴到终端）。</p>
+
+    <div class="pitfall">
+      <div class="num">1</div>
+      <div class="body">
+        <div class="title">启动后浏览器打不开页面</div>
+        <div class="desc">通常是端口被占用或服务没起全。</div>
+        <div class="fix" onclick="copyText(this.innerText)">先 dsh web --help 看参数，再用 dsh web --port 3001 换端口</div>
+      </div>
+    </div>
+    <div class="pitfall">
+      <div class="num">2</div>
+      <div class="body">
+        <div class="title">报 Unauthorized / 密钥无效</div>
+        <div class="desc">环境变量没生效，或 Key 过期。</div>
+        <div class="fix" onclick="copyText(this.innerText)">关掉终端重开，运行 echo $env:DSH_API_KEY 确认 Key 存在且正确</div>
+      </div>
+    </div>
+    <div class="pitfall">
+      <div class="num">3</div>
+      <div class="body">
+        <div class="title">让它写文件却提示 sandbox denied</div>
+        <div class="desc">沙箱正常工作——你在错误的目录启动了。</div>
+        <div class="fix" onclick="copyText(this.innerText)">先 cd 到项目目录再启动 dsh web；确认工作目录正确后重试</div>
+      </div>
+    </div>
+    <div class="pitfall">
+      <div class="num">4</div>
+      <div class="body">
+        <div class="title">它一直在转圈，像卡住了</div>
+        <div class="desc">多半不是卡住，是多轮闭环在正常运转。</div>
+        <div class="fix" onclick="copyText(this.innerText)">等 3-5 分钟；若仍无响应，发一句"请汇报当前进度"</div>
+      </div>
+    </div>
+    <div class="pitfall">
+      <div class="num">5</div>
+      <div class="body">
+        <div class="title">任务做着做着跑偏了</div>
+        <div class="desc">目标不够明确，或缺少约束。</div>
+        <div class="fix" onclick="copyText(this.innerText)">暂停。重申目标与约束：请回到正轨——目标是[…]，不要做[…]，完成后汇报</div>
+      </div>
+    </div>
+    <div class="pitfall">
+      <div class="num">6</div>
+      <div class="body">
+        <div class="title">对话太长，它开始"忘"前面的内容</div>
+        <div class="desc">上下文满了。用文件把关键信息落盘。</div>
+        <div class="fix" onclick="copyText(this.innerText)">新开会话，说"先读 notes.md 再继续：我们需要完成[…]"</div>
+      </div>
+    </div>
+    <div class="pitfall">
+      <div class="num">7</div>
+      <div class="body">
+        <div class="title">装了插件却不生效</div>
+        <div class="desc">装错了 Profile，或没重启服务。</div>
+        <div class="fix" onclick="copyText(this.innerText)">确认用了正确的 --profile，然后重启 dsh web 服务</div>
+      </div>
+    </div>
+    <div class="pitfall">
+      <div class="num">8</div>
+      <div class="body">
+        <div class="title">不知道该怎么描述需求</div>
+        <div class="desc">最常被卡住的地方——但答案就在 2.5-2.6 节。</div>
+        <div class="fix" onclick="copyText(this.innerText)">按三要素说：目标是[…]，背景是[…]，约束是[…]。或者直接说"帮我理清需求，先问我问题"</div>
+      </div>
+    </div>
+    <div class="pitfall">
+      <div class="num">9</div>
+      <div class="body">
+        <div class="title">它做完了，但我不知道怎么验收</div>
+        <div class="desc">交付不是"做完"，是"可检查"。</div>
+        <div class="fix" onclick="copyText(this.innerText)">请列出你做的每一项改动、每个产物的位置，并自查一遍是否符合我的要求</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 附录C 脑洞 -->
+<section class="section" id="brainlab">
+  <div class="sec-kicker">附录 C</div>
+  <h2 class="sec-title">脑洞实验室</h2>
+  <div class="prose">
+    <p>五个开放性挑战。只给方向，不给答案——答案由你来创造。每个方向都标注了它考验的"肌肉"。</p>
+    <div class="brainlab">
+      <div class="lab">
+        <div class="lab-num">挑战 01</div>
+        <div class="lab-title">你的"第二大脑"</div>
+        <div class="lab-desc">设计一个知识系统：自动收集你的碎片想法、整理成结构笔记、在需要时精准召回。考验：记忆设计（4.3）+ 目标系统 + 工具匹配（4.4）。用五步法（4.5）开始。</div>
+        <div class="lab-tags"><span class="lab-tag">记忆设计</span><span class="lab-tag">长期系统</span></div>
+      </div>
+      <div class="lab">
+        <div class="lab-num">挑战 02</div>
+        <div class="lab-title">全自动代码审查员</div>
+        <div class="lab-desc">每次代码有变更，它自动：检查风格 → 找潜在 bug → 对照历史找出退化 → 输出审查意见，甚至直接修简单问题。考验：规划（4.2）+ 工具组合（3.7）。</div>
+        <div class="lab-tags"><span class="lab-tag">规划</span><span class="lab-tag">自动化</span></div>
+      </div>
+      <div class="lab">
+        <div class="lab-num">挑战 03</div>
+        <div class="lab-title">个人研究助手</div>
+        <div class="lab-desc">给它一个研究方向，它自动：搜索资料 → 并行阅读多篇 → 提炼要点 → 生成综述 → 定期追踪新进展。考验：并行（4.7）+ 目标系统 + 上下文管理。</div>
+        <div class="lab-tags"><span class="lab-tag">并行</span><span class="lab-tag">信息聚合</span></div>
+      </div>
+      <div class="lab">
+        <div class="lab-num">挑战 04</div>
+        <div class="lab-title">网站生成器 + 迭代设计师</div>
+        <div class="lab-desc">用对话从零生成一个完整网页，然后持续迭代："导航改黑色""加一个表单""移动端适配"。考验：沟通三要素（2.5-2.6）+ 迭代反馈（3.6）。</div>
+        <div class="lab-tags"><span class="lab-tag">Vibe Coding</span><span class="lab-tag">迭代</span></div>
+      </div>
+      <div class="lab">
+        <div class="lab-num">挑战 05</div>
+        <div class="lab-title">多语言内容本地化引擎</div>
+        <div class="lab-desc">丢进一篇中文文章，输出 10 种语言版本，保持格式、适配文化习惯。考验：工作流并行（4.7）+ 验收标准（2.9）。</div>
+        <div class="lab-tags"><span class="lab-tag">Workflow</span><span class="lab-tag">并行</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 错题本 -->
+<div class="wrongbook-bar" id="wrongbookBar">
+  <span class="wb-text">📕 错题本：有 <strong id="wrongbookCount">0</strong> 道题还没答对，点击重做，把它们全部攻克</span>
+  <button class="copy-btn" onclick="redoWrong()">重做错题</button>
+</div>
+
+<!-- 底部导航 -->
+<nav class="bottom-nav" id="bottomNav"></nav>
+
+</main>
+
+<script>
+/* ============================================================
+   数据：目录结构
+   ============================================================ */
+const TOC = [
+  { part: '序言', id: 'preface', title: '给 AI 装上身体' },
+  { part: 'Part 1 · 了解（0→1）', items: [
+    { id: 's11', title: '1.1 LLM：预测机器' },
+    { id: 's12', title: '1.2 没有身体的三重限制' },
+    { id: 's13', title: '1.3 Agent：闭环' },
+    { id: 's14', title: '1.4 为什么闭环关键' },
+    { id: 's15', title: '1.5 工具：能力边界' },
+    { id: 's16', title: '1.6 Harness 的标准手脚' },
+    { id: 's17', title: '1.7 插件：现象' },
+    { id: 's17b', title: '1.8 插件：历史' },
+    { id: 's17c', title: '1.9 插件：哲学' },
+    { id: 's17d', title: '1.10 插件：本质' },
+    { id: 's17e', title: '1.11 插件：意义' },
+    { id: 's18', title: '1.12 上下文：会满的桌子' },
+    { id: 's19', title: '1.13 目标：意志力' },
+    { id: 's110', title: '1.14 沙箱：信任' },
+    { id: 's111', title: '1.15 子代理：分身' },
+    { id: 's112', title: '1.16 Part 1 小结' },
+  ]},
+  { part: 'Part 2 · 使用（1→10）', items: [
+    { id: 's21', title: '2.1 三个基础设施' },
+    { id: 's22', title: '2.2 三步启动' },
+    { id: 's23', title: '2.3 认识界面' },
+    { id: 's24', title: '2.4 第一个任务' },
+    { id: 's25', title: '2.5 沟通：目标' },
+    { id: 's26', title: '2.6 沟通：背景与约束' },
+    { id: 's27', title: '2.7 上下文管理实战' },
+    { id: 's28', title: '2.8 监控与纠偏' },
+    { id: 's29', title: '2.9 任务升格为目标' },
+    { id: 's210', title: '2.10 操作体系五模式' },
+  ]},
+  { part: 'Part 3 · 开发（10→100）', items: [
+    { id: 's31', title: '3.1 插件生态' },
+    { id: 's32', title: '3.2 插件：能力包' },
+    { id: 's33', title: '3.3 选型四问' },
+    { id: 's34', title: '3.4 安装与管理' },
+    { id: 's35', title: '3.5 对话造插件' },
+    { id: 's36', title: '3.6 迭代改进' },
+    { id: 's37', title: '3.7 组合的力量' },
+    { id: 's38', title: '3.8 Part 3 小结' },
+  ]},
+  { part: 'Part 4 · 创造（100→∞）', items: [
+    { id: 's41', title: '4.1 三大支柱' },
+    { id: 's42', title: '4.2 规划' },
+    { id: 's43', title: '4.3 记忆设计' },
+    { id: 's44', title: '4.4 工具设计' },
+    { id: 's45', title: '4.5 设计方法论五步' },
+    { id: 's46', title: '4.6 完整实战' },
+    { id: 's47', title: '4.7 高级模式' },
+    { id: 's48', title: '4.8 结业' },
+  ]},
+  { part: '附录', items: [
+    { id: 'glossary', title: '术语表' },
+    { id: 'pitfalls', title: '避坑急救站' },
+    { id: 'brainlab', title: '脑洞实验室' },
+  ]},
+];
+
+/* 每道题的解析（答案与解析数据） */
+const QUIZ = {
+  q1: { a: 'C', ok: '正确。LLM 是一台"预测下一个词"的机器，它没有身体、没有持久记忆。', no: 'A、B、D 都是把 LLM 当成"有身体的人"才产生的错误预期。LLM 不理解你、记不住历史、碰不到文件、没有意愿——它只做一件事：预测下一个词。' },
+  q2: { a: 'D', ok: '正确。生成流畅自然的文字正是 LLM 的核心能力，不是限制。', no: 'A、B、C 都是 LLM 的固有限制（无记忆、无工具、无行动）。而"能写出接近人类的文字"恰恰是它的长处——限制在"想"，优势也在"想"；缺的是"做"。' },
+  q3: { a: 'B', ok: '正确。Agent 的核心是"思考→行动→观察→再思考"的闭环，靠多轮反馈逼近答案。', no: 'A 错：Agent 靠迭代而非一次成功。C 错：那是"任务式"的被动模式。D 错：Agent 能访问文件，但受沙箱约束，且需要工具支持。' },
+  q4: { a: 'C', ok: '正确。闭环让行动结果回流到下一次思考，AI 由此获得"经验"，能多轮逼近正确答案。', no: 'A、B 过于绝对：AI 会犯错，也需要用户验收。D 错：AI 需要明确指令，不是读心术。' },
+  q5: { a: 'B', ok: '正确。Agent 能做什么事，基本由它有哪些工具决定——工具是它的手脚。', no: 'A 混淆了模型与工具。C 错：工具多不等于聪明，还可能做多余动作。D 错：没有工具只是不能"做"，仍能理解与回答。' },
+  q6: { a: 'C', ok: '正确。grep 按内容搜索文字，正是"找出包含 TODO 的代码行"的合适工具。', no: 'A（read）一次读一个文件，效率低；B（glob）按文件名找文件，不搜内容；D（web_search）是上网搜索。' },
+  q7: { a: 'D', ok: '正确。"一切皆插件"把扩展能力变成常态，系统靠小部件的自由组合形成强大生态。', no: 'A 与性能无关；B 恰好相反——开放生态不依赖官方更新速度；C 与开放精神相反。' },
+  q8: { a: 'A', ok: '正确。上下文是 AI 此刻能看见的所有文字，有容量上限，满了会遗忘早期内容。', no: 'B 错：上下文有上限。C 错：与联网无关。D 错：上下文直接决定 AI 能看到什么，与质量强相关。' },
+  q9: { a: 'C', ok: '正确。目标系统让 AI 跨多轮自动推进任务，不必每轮催促"继续"。', no: 'A、B 是模型能力问题，不是目标系统解决的。D 是并行问题，属于子代理/工作流的范畴。' },
+  q10: { a: 'B', ok: '正确。被拒说明围栏在正常工作；先查工作目录是否正确，确需更大权限时再明确申请。', no: 'A 把正常机制当 bug。C 错：拒绝的是越界操作，不是所有写操作。D 错：工作目录内可以正常写。' },
+  q11: { a: 'B', ok: '正确。"基于刚才的讨论继续"正是 subagent_fork 的典型场景——它继承当前对话背景。', no: 'A（subagent）是全新独立分身，不知道讨论内容。C 错：两者适用场景不同。D 虽然可行但低效——分身的价值就是不用重讲。' },
+  q12: { a: 'A', ok: '正确。普通聊天 AI 没有工具和行动能力；Agent 框架能读文件、改文件、自动推进。', no: 'B 错：本质不同，一个能做事一个只能聊。C 错：这本书就是给零基础的人设计的。D 错：聊天 AI 不能直接操作文件。' },
+  q13: { a: 'B', ok: '正确。终端是用文字命令操控电脑的窗口，Windows 的 PowerShell、macOS 的"终端"都是它。', no: 'A 错：终端是系统程序不是网页。C 错：普通人完全可以用，本书会手把手教。D 错：终端不是卸载工具。' },
+  q14: { a: 'D', ok: '正确。工作目录 = 你启动 dsh web 时所在的文件夹，AI 默认只能在那里写文件。', no: 'A 错：工作目录由启动位置决定。B 错：工作目录同时约束读写的写入侧。C 错：工作目录就是你的项目目录。' },
+  q15: { a: 'B', ok: '正确。工具调用面板展示 AI 每次调用工具的名称、参数、结果，供你监督过程。', no: 'A 错：它只是展示，不是手动执行入口。C 错：不显示额度。D 错：它是最重要的监督窗口。' },
+  q16: { a: 'C', ok: '正确。第一次任务你会亲眼看到"思考→调用工具→观察→再思考"的多轮循环。', no: 'A 不现实，也错过了学习机会。B 错：你没让它改文件，它默认不会。D 错：工具是它自己会用的。' },
+  q17: { a: 'D', ok: '正确。它明确说了要分析什么、产出什么、写到哪——目标清晰可验收。', no: 'A、B、C 都目标模糊：没有终点的指令，AI 只能猜你要什么。' },
+  q18: { a: 'C', ok: '正确。"不要修改文件""500 字以内"是边界与限制，属于约束。', no: 'A（目标）回答"要什么结果"；B（背景）提供"它需要知道的信息"；约束是"不能做什么/必须满足什么"。' },
+  q19: { a: 'B', ok: '正确。跨多天任务靠文件落盘：每天新开会话，先读文件再继续，信息不丢。', no: 'A 错：对话越长，上下文越满，越容易遗忘。C 错：复述消耗上下文且低效。D 错：AI 没有持久记忆，全靠你提供。' },
+  q20: { a: 'B', ok: '正确。多轮调用是闭环正常运转，放手观察；若很久没动静再让它汇报进度。', no: 'A 会打断它的思路。C 会丢失任务进度。D 你没有手动执行工具的必要，也做不到。' },
+  q21: { a: 'D', ok: '正确。终点明确（哪些文件）、路径自定、验收标准（保存格式）、汇报方式（清单+失败项）四要素齐备。', no: 'A、B 目标模糊。C 有终点但缺验收标准和汇报格式——还可以更完整。' },
+  q22: { a: 'A', ok: '正确。陌生项目第一步永远是"探索"：先读文件、列结构，再决定怎么动手。', no: 'B 跳过探索容易跑偏。C 复盘是第五步。D 交付是第四步。' },
+  q23: { a: 'B', ok: '正确。开放生态能持续吸收新能力，而封闭系统功能封顶——系统吸收新功能的能力比当下功能更重要。', no: 'A、C、D 与问题无关或相反。核心是"开放 vs 封顶"。' },
+  q24: { a: 'C', ok: '正确。技能插件 = 给 AI 一套"操作手册"，让它以后按这套规范做事。', no: 'A、B 是工具或界面类插件。D 与算力无关。' },
+  q25: { a: 'D', ok: '正确。先确认需求匹配，再考察维护与权限，权限越大越谨慎——这就是信任决策。', no: 'A、B、C 都忽视了安全维度。' },
+  q26: { a: 'A', ok: '正确。插件装错 Profile 或没重启服务，是"装了不生效"的最常见原因。', no: 'B 与下载无关。C 与内存无关。D 显然不符合实际。' },
+  q27: { a: 'C', ok: '正确。Vibe Coding 把编码外包给 AI，你保留规格（要什么）与判断（好不好）。', no: 'A 错：决策权在你。B 错：判断不能外包。D 错：这本书就证明零基础也能做。' },
+  q28: { a: 'D', ok: '正确。具体事实 + 期望标准，才能让 AI 精确修改；模糊情绪只会让它瞎猜。', no: 'A、B 没有信息量。C 没有约束。' },
+  q29: { a: 'A', ok: '正确。新系统的能力诞生于插件组合——这正是可组合性的威力。', no: 'B 与"小部件组合"相反。C 错：有序组合不会混乱。D 错：组合思维人人可学。' },
+  q30: { a: 'C', ok: '正确。开发不一定要写代码——规格说清楚，AI 实现，你负责判断。', no: 'A、B、D 都否定了普通人的可能性，与全书立场相反。' },
+  q31: { a: 'D', ok: '正确。三大支柱 = 规划（怎么想）、记忆（怎么记）、工具（怎么做）。', no: 'A、B、C 都不是 Agent 设计的三大支柱。' },
+  q32: { a: 'B', ok: '正确。反思 = 每完成一阶段回头检查"做得对吗、偏离目标了吗"。', no: 'A 是"事后诸葛"，不是阶段反思。C 歪曲了概念。D 是打断不是反思。' },
+  q33: { a: 'A', ok: '正确。"先给计划、每步自查、完成前验证"正是在强化规划（分解+反思+验证）。', no: 'B、C 是另外两根支柱。D 与界面无关。' },
+  q34: { a: 'B', ok: '正确。重要长期信息写进文件——永久、可检索、跨会话不丢。', no: 'A 错：上下文会满会丢。C 错：不存储则每次都要重来。D 错：不该靠人肉记忆。' },
+  q35: { a: 'C', ok: '正确。读 git 记录需要执行命令，生成周报文件需要读（素材）与写（产物）。', no: 'A 缺执行命令的能力。B 与任务无关。D 违反"匹配而非堆砌"。' },
+  q36: { a: 'B', ok: '正确。定义问题 → 定义输入输出 → 选工具 → 定工作流 → 写验收标准。', no: '其他选项顺序错乱：必须先有问题，才有后面的设计。' },
+  q37: { a: 'B', ok: '正确。用具体反馈（"提交说明需要按项目分组"）让它修改，是 3.6 节的标准做法。', no: 'A 过早放弃。C 违背零代码原则。D 全盘重来成本太高——精确修改才是高效。' },
+  q38: { a: 'A', ok: '正确。20 篇独立翻译适合 workflow：分给多个分身并行，最后汇总。', no: 'B 一个对话塞 20 篇，上下文会爆。C fork 继承背景无必要。D 翻译和汇总完全能组合。' },
+  q39: { a: 'B', ok: '正确。最大的收获是理解"想与做的闭环"这一底层模型，能自己设计 AI 的工作方式。', no: 'A 还在"技巧"层面。C 与全书结论相反。D 这本书不教写代码。' },
+  q40: { a: 'B', ok: '正确。"观察"就是查看工具返回的结果，它是闭环里承上启下的关键环节。', no: 'A 是"思考"做的事。C 错：结果要先观察，不会直接发给你。D 与闭环无关。' },
+  q41: { a: 'D', ok: '正确。read、grep、pwsh 都是 Harness 的标准工具；"dream"不存在。', no: 'A、B、C 都是标准工具——题目问的是"不属于"的一项。' },
+  q42: { a: 'B', ok: '正确。目标先"创建"，进入"活跃执行"自动推进，可中途暂停/修改，最终完成或阻塞。', no: '其他顺序都违背了"先创建、再活跃"的基本逻辑。' },
+  q43: { a: 'C', ok: '正确。setx 把 API Key 写入环境变量，Harness 启动后就能用它调用 DeepSeek 服务。', no: 'A、B、D 都与这一步无关。API Key 是"钥匙"，这一步是"把钥匙交给程序"。' },
+  q44: { a: 'B', ok: '正确。"读者是谁"是影响写法的背景信息，属于三要素中的"背景"。', no: '目标回答"要什么结果"，约束回答"不能做什么"。"给谁看"是上下文背景。' },
+  q45: { a: 'D', ok: '正确。"完成后给我什么"就是汇报方式——好目标四要素的最后一项。', no: '终点明确是"完成标志"，验收标准是"怎么算合格"，汇报方式是"完成后交付什么"。' },
+  q46: { a: 'B', ok: '正确。--profile web 指定把插件装进 web 这个配置方案（工作模式）。', no: 'A、C、D 都与 Profile 无关。Profile 就是"一套配置方案"。' },
+  q47: { a: 'A', ok: '正确。规格是造插件的第一步——需求说不清，后面全白费。', no: 'B 跳过了规格，容易做出不是你要的东西。C 是备选路径但不是第一步。D 不需要，这本书就是零代码的。' },
+  q48: { a: 'D', ok: '正确。短期=对话上下文、长期=文件系统、目标=目标状态，三者各司其职。', no: 'A、B 搭配错误。C 荒谬——记忆在系统里，不在人脑里。' },
+  q49: { a: 'B', ok: '正确。每个分身有独立上下文，互不挤占还能并行——这正是分身的价值。', no: 'A 与价格无关。C 错：主对话能理解，但装不下太多内容。D 错：分身不比主 Agent 聪明，只是各有各的"桌子"。' },
+  q50: { a: 'B', ok: '正确。字母、基因、Unix、插件——它们都把系统拆成少量可复用部件，靠自由组合产生无限可能。', no: 'A 恰好相反：它们追求"简单部件"而非"复杂整体"。C 错：它们都拒绝"万能中心部件"。D 错：字母和基因比任何现代技术都古老。' },
+  q51: { a: 'C', ok: '正确。组合爆炸：部件数线性增长，组合出的可能性指数增长——能力是乘法不是加法。', no: 'A 是加法思维。B 是误解。D 与算力无关——组合是设计问题，不是性能问题。' },
+  q52: { a: 'D', ok: '正确。统一接口让部件自由协作，任何部件可替换——这给了使用者不被绑架的自由。', no: 'A、C 歪曲了"宪法"的含义——接口是协作的规则，不是限制自由的枷锁。B 恰恰相反：开放接口让任何人都能定义部件。' },
+  q53: { a: 'B', ok: '正确。创造权从技术特权变成了普通人日常——靠"描述需求"就能创造新工具，这是文明的转折点。', no: 'A 是表象。C 混淆了概念：AI 仍需接口规则。D 与免费无关——革命性在于"谁有权创造"，不在于价格。' },
+};
+
+/* ============================================================
+   答题引擎（可重试 + 掌握度 + 错题本）
+   ============================================================ */
+function answer(qid, btn, correctOpt) {
+  const quiz = document.getElementById(qid);
+  if (!quiz) return;
+  const data = QUIZ[qid];
+  const chosen = btn.dataset.opt;
+  const isRight = chosen === correctOpt;
+  const fb = document.getElementById(qid + 'fb');
+  const opts = quiz.querySelectorAll('.quiz-opt');
+  if (!progress.quizzes) progress.quizzes = {};
+  const rec = progress.quizzes[qid] || { c: false, t: 0 };
+  rec.t++;
+
+  if (isRight) {
+    rec.c = true;
+    quiz.dataset.done = 'true';
+    opts.forEach(o => o.classList.add(o.dataset.opt === correctOpt ? 'correct' : 'dim'));
+    fb.className = 'quiz-fb show ok';
+    fb.innerHTML = '<div class="verdict">✓ 答对了</div><div class="expl">' + data.ok + '</div>';
+    removeFromWrong(qid);
+  } else {
+    // 可重试：只标红点错的选项，其余恢复可点
+    opts.forEach(o => o.classList.remove('correct', 'wrong', 'dim'));
+    btn.classList.add('wrong');
+    fb.className = 'quiz-fb show no';
+    fb.innerHTML = '<div class="verdict">✗ 这个不对</div><div class="expl">' + data.no + '</div><div class="retry-note">→ 可以继续点其他选项重试，答对之前不会锁定本题。</div>';
+    addToWrong(qid);
+  }
+  progress.quizzes[qid] = rec;
+  saveProgress();
+  updateMastery();
+}
+
+/* ---- 错题本 ---- */
+function addToWrong(qid) {
+  if (!progress.wrong) progress.wrong = [];
+  if (!progress.wrong.includes(qid)) progress.wrong.push(qid);
+}
+function removeFromWrong(qid) {
+  if (progress.wrong) progress.wrong = progress.wrong.filter(x => x !== qid);
+}
+function resetQuiz(qid) {
+  const quiz = document.getElementById(qid);
+  if (!quiz) return;
+  delete quiz.dataset.done;
+  quiz.querySelectorAll('.quiz-opt').forEach(o => o.classList.remove('correct', 'wrong', 'dim'));
+  const fb = document.getElementById(qid + 'fb');
+  fb.className = 'quiz-fb';
+  fb.innerHTML = '';
+  if (progress.quizzes) delete progress.quizzes[qid];
+}
+function redoWrong() {
+  const list = progress.wrong || [];
+  if (!list.length) return;
+  const firstSection = [];
+  list.forEach(qid => resetQuiz(qid));
+  progress.wrong = [];
+  saveProgress();
+  updateMastery();
+  // 跳到第一道错题所在的小节
+  const quizEl = document.getElementById(list[0]);
+  const sec = quizEl ? quizEl.closest('.section') : null;
+  if (sec) goTo(sec.id);
+}
+
+/* ---- 掌握度统计 ---- */
+function masteryForPart(prefix) {
+  const quizEls = [...document.querySelectorAll('.quiz')].filter(q => {
+    const sec = q.closest('.section');
+    return sec && sec.id.startsWith(prefix);
+  });
+  const total = quizEls.length;
+  const correct = quizEls.filter(q => {
+    const r = progress.quizzes && progress.quizzes[q.id];
+    return r === true || (r && r.c);
+  }).length;
+  return { correct, total };
+}
+function updateMastery() {
+  const parts = { part1: 's1', part2: 's2', part3: 's3', part4: 's4' };
+  let totC = 0, totT = 0;
+  for (const [key, prefix] of Object.entries(parts)) {
+    const m = masteryForPart(prefix);
+    const el = document.getElementById('m-' + key);
+    if (el) el.textContent = m.correct + '/' + m.total;
+    const fill = document.getElementById('ml-' + key);
+    if (fill) fill.style.width = (m.total ? Math.round((m.correct / m.total) * 100) : 0) + '%';
+    totC += m.correct; totT += m.total;
+  }
+  const hero = document.getElementById('heroMastery');
+  if (hero) hero.textContent = totC + '/' + totT;
+  // 错题本条
+  const bar = document.getElementById('wrongbookBar');
+  const n = (progress.wrong || []).length;
+  if (bar) {
+    bar.classList.toggle('show', n > 0);
+    const cnt = document.getElementById('wrongbookCount');
+    if (cnt) cnt.textContent = n;
+  }
+}
+
+/* ============================================================
+   进度与成就（localStorage 持久化）
+   ============================================================ */
+let progress = JSON.parse(localStorage.getItem('dsh_book_progress_v3') || '{}');
+const SECTION_IDS = [];
+TOC.forEach(p => { if (p.id) SECTION_IDS.push(p.id); if (p.items) p.items.forEach(i => SECTION_IDS.push(i.id)); });
+
+function saveProgress() {
+  localStorage.setItem('dsh_book_progress_v3', JSON.stringify(progress));
+  updateProgress();
+}
+function markSectionRead(id) {
+  if (!progress.sections) progress.sections = {};
+  progress.sections[id] = true;
+  saveProgress();
+  checkPartAchievements();
+}
+function updateProgress() {
+  const read = Object.keys(progress.sections || {}).length;
+  const total = SECTION_IDS.length;
+  const pct = total ? Math.round((read / total) * 100) : 0;
+  document.getElementById('progressFill').style.width = pct + '%';
+}
+function quizCorrect() {
+  let n = 0;
+  for (const r of Object.values(progress.quizzes || {})) {
+    if (r === true || (r && r.c)) n++;
+  }
+  return n;
+}
+
+function checkPartAchievements() {
+  const partSections = {
+    part1: ['s11','s12','s13','s14','s15','s16','s17','s17b','s17c','s17d','s17e','s18','s19','s110','s111','s112'],
+    part2: ['s21','s22','s23','s24','s25','s26','s27','s28','s29','s210'],
+    part3: ['s31','s32','s33','s34','s35','s36','s37','s38'],
+    part4: ['s41','s42','s43','s44','s45','s46','s47','s48'],
+  };
+  for (const [key, ids] of Object.entries(partSections)) {
+    const done = ids.every(id => progress.sections && progress.sections[id]);
+    if (done) {
+      const ach = document.getElementById('ach-' + key);
+      if (ach && !ach.classList.contains('unlocked')) {
+        ach.classList.add('unlocked');
+        if (!progress.achievements) progress.achievements = {};
+        progress.achievements[key] = true;
+        saveProgress();
+      }
+    }
+  }
+}
+function checkAllAchievements() {
+  const allSections = SECTION_IDS.every(id => progress.sections && progress.sections[id]);
+  if (allSections) {
+    const ach = document.getElementById('ach-all');
+    if (ach && !ach.classList.contains('unlocked')) { ach.classList.add('unlocked'); if (!progress.achievements) progress.achievements = {}; progress.achievements.all = true; saveProgress(); }
+  }
+  if (quizCorrect() >= 53) {
+    const ach = document.getElementById('ach-dojo');
+    if (ach && !ach.classList.contains('unlocked')) { ach.classList.add('unlocked'); if (!progress.achievements) progress.achievements = {}; progress.achievements.dojo = true; saveProgress(); }
+  }
+}
+function restoreAchievements() {
+  const achEls = document.querySelectorAll('.ach[data-ach]');
+  achEls.forEach(el => {
+    if (progress.achievements && progress.achievements[el.dataset.ach]) el.classList.add('unlocked');
+  });
+}
+
+/* ============================================================
+   目录抽屉
+   ============================================================ */
+function renderToc() {
+  const list = document.getElementById('tocList');
+  let html = '';
+  TOC.forEach(p => {
+    if (p.id) {
+      html += `<div class="toc-part">${p.part}</div>`;
+      html += `<button class="toc-item" data-toc="${p.id}" onclick="goTo('${p.id}')">${p.title}</button>`;
+    } else {
+      html += `<div class="toc-part">${p.part}</div>`;
+      p.items.forEach(i => {
+        html += `<button class="toc-item" data-toc="${i.id}" onclick="goTo('${i.id}')">${i.title}</button>`;
+      });
+    }
+  });
+  list.innerHTML = html;
+}
+function toggleToc() { document.getElementById('tocOverlay').classList.toggle('open'); }
+function closeToc() { document.getElementById('tocOverlay').classList.remove('open'); }
+function goTo(id) {
+  closeToc();
+  const el = document.getElementById(id);
+  if (el) {
+    el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    markSectionRead(id);
+  }
+}
+
+/* ============================================================
+   滚动观察：标记已读 + 高亮目录 + 更新底部导航
+   ============================================================ */
+function setupObserver() {
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        markSectionRead(entry.target.id);
+        document.querySelectorAll('.toc-item').forEach(n => n.classList.remove('active'));
+        const t = document.querySelector(`.toc-item[data-toc="${entry.target.id}"]`);
+        if (t) t.classList.add('active');
+        buildBottomNav();
+      }
+    });
+  }, { threshold: 0.1 });
+  SECTION_IDS.forEach(id => {
+    const el = document.getElementById(id);
+    if (el) observer.observe(el);
+  });
+}
+
+function buildBottomNav() {
+  const nav = document.getElementById('bottomNav');
+  const visible = SECTION_IDS.findIndex(id => {
+    const el = document.getElementById(id);
+    if (!el) return false;
+    const r = el.getBoundingClientRect();
+    return r.top < window.innerHeight * 0.6 && r.bottom > 80;
+  });
+  const idx = visible < 0 ? 0 : visible;
+  let html = '';
+  if (idx > 0) html += `<button class="nav-btn prev" onclick="goTo('${SECTION_IDS[idx-1]}')">← ${titleOf(SECTION_IDS[idx-1])}</button>`;
+  if (idx < SECTION_IDS.length - 1) html += `<button class="nav-btn next" onclick="goTo('${SECTION_IDS[idx+1]}')">${titleOf(SECTION_IDS[idx+1])} →</button>`;
+  nav.innerHTML = html;
+}
+function titleOf(id) {
+  for (const p of TOC) {
+    if (p.id === id) return p.title;
+    if (p.items) { const f = p.items.find(i => i.id === id); if (f) return f.title; }
+  }
+  return '';
+}
+
+/* ============================================================
+   阅读设置：字号 + 行宽（localStorage 持久化）
+   ============================================================ */
+const READ_KEY = 'dsh_book_readpref_v3';
+let readPref = JSON.parse(localStorage.getItem(READ_KEY) || 'null') || { fs: 17, w: 840 };
+
+function applyReadPref() {
+  const fs = Math.max(15, Math.min(20, readPref.fs));
+  const w = [720, 840, 960].includes(readPref.w) ? readPref.w : 840;
+  document.documentElement.style.fontSize = fs + 'px';
+  document.documentElement.style.setProperty('--content-w', w + 'px');
+  const val = document.getElementById('fsVal');
+  if (val) val.textContent = fs + ' px';
+  document.getElementById('fsMinus').disabled = fs <= 15;
+  document.getElementById('fsPlus').disabled = fs >= 20;
+  document.querySelectorAll('.width-opt').forEach(b => {
+    b.classList.toggle('active', parseInt(b.dataset.w, 10) === w);
+  });
+  localStorage.setItem(READ_KEY, JSON.stringify({ fs, w }));
+}
+function toggleReadPanel(e) {
+  e.stopPropagation();
+  document.getElementById('readPanel').classList.toggle('open');
+}
+function fontAdj(d) {
+  readPref.fs = Math.max(15, Math.min(20, readPref.fs + d));
+  applyReadPref();
+}
+function setWidth(w) {
+  readPref.w = w;
+  applyReadPref();
+}
+
+/* ============================================================
+   复制
+   ============================================================ */
+function copyPrompt(btn) {
+  const card = btn.closest('.prompt-card');
+  const text = card.querySelector('.prompt-text').innerText.trim();
+  navigator.clipboard.writeText(text).then(() => {
+    btn.textContent = '已复制'; btn.classList.add('copied');
+    setTimeout(() => { btn.textContent = '复制'; btn.classList.remove('copied'); }, 1800);
+  }).catch(() => {
+    const ta = document.createElement('textarea');
+    ta.value = text; document.body.appendChild(ta);
+    ta.select(); document.execCommand('copy');
+    document.body.removeChild(ta);
+    btn.textContent = '已复制';
+    setTimeout(() => { btn.textContent = '复制'; }, 1800);
+  });
+}
+function copyText(text) {
+  navigator.clipboard.writeText(text).then(() => { alert('已复制到剪贴板'); });
+}
+
+/* ============================================================
+   初始化
+   ============================================================ */
+document.addEventListener('DOMContentLoaded', () => {
+  renderToc();
+  setupObserver();
+  applyReadPref();
+  updateProgress();
+  updateMastery();
+  restoreAchievements();
+  checkPartAchievements();
+  checkAllAchievements();
+  window.addEventListener('scroll', () => {
+    clearTimeout(window.scrollTimer);
+    window.scrollTimer = setTimeout(buildBottomNav, 120);
+  });
+  setTimeout(buildBottomNav, 300);
+  // Esc 关闭目录与阅读面板
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') { closeToc(); document.getElementById('readPanel').classList.remove('open'); } });
+  // 点击页面其他区域关闭阅读面板
+  document.addEventListener('click', e => {
+    if (!e.target.closest('.read-wrap')) document.getElementById('readPanel').classList.remove('open');
+  });
+});
+</script>
+</body>
+</html>
+
